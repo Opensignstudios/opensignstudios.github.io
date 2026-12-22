@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>J Vein Caffé website concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,700;1,500&family=Jost:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   ARTSY HANGOUT · CLASSIC (hand-set, printed-bill look)
+   follows research/websites/DESIGN_RULES.md · all shop details live in SHOP
+   Colors from the shop itself: aluminum paper + espresso ink, accent = Italian red (red is my pick).
+   ============================================================ */
+:root{
+  color-scheme:light;
+  --bg:#e5e6e3;
+  --bg2:#d7d9d6;
+  --ink:#2b1d16;
+  --muted:#5d4c42;
+  --line:#b4b6b3;
+  --accent:#c4352a;
+  --accent-ink:#f7f1ea;
+  --accent-deep:#8f2219;
+  --open:#2f7d4a;
+  --closed:#a8402e;
+  --display:'Bodoni Moda',Didot,serif;
+  --text:Jost,sans-serif;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .15 0 0 0 0 .1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 var(--text);overflow-x:clip;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+body::before{content:"";position:fixed;inset:0;background-image:var(--grain);opacity:.18;pointer-events:none;z-index:50;mix-blend-mode:multiply}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1;margin:0;letter-spacing:-.01em;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1160px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left))}
+.small{font-size:15px;color:var(--muted)}
+.link{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:700;font-size:17px;border-radius:0;border:1.5px solid var(--ink)}
+@media(hover:hover){.btn:hover{filter:brightness(1.06)}.link:hover{color:var(--accent-deep)}}
+.btn:active{transform:translateY(1px)}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.note{font-size:12px;color:var(--muted);text-align:center;padding:7px 16px;border-bottom:1px solid var(--line)}
+.rule{border:0;border-top:1.5px solid var(--ink);border-bottom:1px solid var(--ink);height:5px;margin:0}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:28px;min-height:56px}
+.mark{font-family:var(--display);font-weight:700;font-size:23px;text-decoration:none;white-space:nowrap}
+header nav{margin-left:auto;display:flex;gap:26px;align-items:center;font-size:16px}
+header nav a{text-decoration:none}
+header nav a:not(.btn):hover{text-decoration:underline}
+header nav .btn{min-height:40px;padding:0 18px;font-size:15px}
+@media(max-width:760px){header nav{display:none}}
+
+/* masthead */
+.mast{text-align:center;padding:clamp(26px,5vw,64px) 0 0}
+.mast .kind{font-size:16px;font-style:italic;color:var(--muted);margin-bottom:12px}
+.mast h1{font-size:clamp(48px,13vw,180px);line-height:.9;padding:14px 0 16px}
+.mast .place{font-size:15px;letter-spacing:.04em;margin:14px 0 0}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin-top:clamp(22px,4vw,40px);text-align:left}
+.facts>div{padding:16px 22px;border-left:1px solid var(--ink)}
+.facts>div:first-child{border-left:0;padding-left:0}
+.facts b{display:block;font-size:18px}
+.facts>div>span,.facts a.sub{font-size:15px;color:var(--muted)}
+.facts a{text-decoration:none}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--open);margin-right:9px;vertical-align:1px}
+.closed .dot{background:var(--closed)}
+.mast .cta{padding:28px 0 0}
+@media(max-width:760px){
+  .mast{text-align:left}
+  .mast h1{padding:8px 0 12px;font-size:14vw}
+  .facts{grid-template-columns:1fr;margin-top:16px}
+  .facts>div{border-left:0;border-top:1px solid var(--line);padding:12px 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 14px;align-items:baseline}
+  .facts>div:first-child{border-top:0}
+  .facts b{font-size:17px}
+  .mast .cta{display:none}
+}
+
+/* lead photo */
+.photo{position:relative;margin-top:clamp(28px,5vw,56px)}
+.photo img{width:100%;height:clamp(300px,52vw,620px);object-fit:cover;object-position:62% 45%;border:1.5px solid var(--ink)}
+.stamp{position:absolute;right:clamp(14px,4vw,48px);top:-22px;background:var(--bg);border:1.5px solid var(--ink);outline:1px solid var(--ink);outline-offset:-6px;padding:14px 18px;font-family:var(--display);font-weight:700;font-size:19px;line-height:1.05;text-align:center;transform:rotate(3deg);max-width:15ch}
+.lede{font-size:clamp(22px,3vw,32px);line-height:1.3;max-width:28ch;margin:clamp(36px,6vw,72px) auto 0;text-align:center;font-family:var(--display);font-weight:700}
+@media(max-width:760px){.lede{text-align:left;margin-left:0}}
+
+section{padding:clamp(60px,9vw,116px) 0}
+.sechead{text-align:center;margin-bottom:clamp(32px,5vw,56px)}
+.sechead h2{font-size:clamp(44px,6vw,76px);padding:12px 0}
+.sechead p{margin-top:12px}
+@media(max-width:760px){.sechead{text-align:left}}
+
+/* house favorite */
+.sig .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,88px);align-items:center}
+.sig .small{font-style:italic;font-size:17px;margin-bottom:6px}
+.sig h2{font-size:clamp(56px,11vw,128px);line-height:.86}
+.sig p{font-size:19px;max-width:32ch;margin-top:22px}
+.sig figure{margin:0;padding:12px;border:1.5px solid var(--ink);background:var(--bg2)}
+.sig figure img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 50%}
+@media(max-width:760px){.sig .wrap{grid-template-columns:1fr}.sig h2{font-size:16vw}.sig figure{width:80%;justify-self:end}}
+
+/* bill of fare */
+.menu{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(28px,5vw,64px)}
+.groups h3{font-size:28px;text-align:center;padding-bottom:10px;border-bottom:1.5px solid var(--ink);margin-bottom:6px}
+.groups ul{list-style:none;margin:0;padding:0}
+.groups li{padding:12px 0;border-bottom:1px solid var(--line)}
+.groups li .row{display:flex;gap:10px;align-items:baseline}
+.groups li strong{font-size:18px}
+.groups li .lead{flex:1;border-bottom:1.5px dotted var(--muted);transform:translateY(-5px)}
+.groups li .pr{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+.groups li span.d{display:block;font-size:15px;color:var(--muted);font-style:italic}
+@media(max-width:760px){.groups h3{text-align:left}}
+
+/* hang out + notices */
+.hang .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(40px,7vw,96px);align-items:start}
+.hang h2{font-size:clamp(40px,5vw,64px);margin-bottom:22px}
+.hang ul{list-style:none;margin:0;padding:0}
+.hang>.wrap>div:first-child li{padding:14px 0 14px 30px;border-top:1px solid var(--line);position:relative}
+.hang>.wrap>div:first-child li::before{content:"";position:absolute;left:4px;top:24px;width:12px;height:1.5px;background:var(--ink)}
+.ev{border:1.5px solid var(--ink);outline:1px solid var(--ink);outline-offset:-7px;padding:clamp(26px,4vw,40px);background:var(--bg)}
+.ev h2{text-align:center;font-size:clamp(34px,4vw,48px);padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.ev li{padding:14px 0;border-bottom:1px solid var(--line)}
+.ev li:last-child{border-bottom:0}
+.ev li b{display:block;font-family:var(--display);font-weight:700;font-size:24px;line-height:1.1;margin-bottom:4px}
+.ev li span{color:var(--muted);font-size:16px}
+.ev .follow{font-size:18px;text-align:center;padding:14px 0 4px}
+.ev .src{margin-top:12px;text-align:center}
+@media(max-width:760px){.hang .wrap{grid-template-columns:1fr}}
+
+/* visit */
+.visit{border-top:1px solid var(--line)}
+.visit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,8vw,112px)}
+.visit h2{font-size:clamp(40px,5vw,64px);margin-bottom:22px}
+.hours{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.hours td{padding:11px 0;border-top:1px solid var(--line)}
+.hours td:last-child{text-align:right}
+.hours tr.today td{font-weight:700;background:var(--bg2)}
+.hours tr.today td:first-child{padding-left:10px}.hours tr.today td:last-child{padding-right:10px}
+.place p{font-size:20px;margin-bottom:6px}
+.place .acts{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:20px;align-items:center}
+.owners:empty{display:none}.owners{margin-top:32px;font-size:19px;font-style:italic;max-width:34ch}
+@media(max-width:760px){.visit .wrap{grid-template-columns:1fr}}
+
+footer{padding:36px 0 30px;font-size:15px;color:var(--muted);border-top:1.5px solid var(--ink)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:baseline}
+footer .mark{color:var(--ink)}
+footer .credit{flex-basis:100%;font-size:12px}
+
+/* phone action bar */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--bg);border-top:1.5px solid var(--ink)}
+.dock a{flex:1;display:flex;align-items:center;justify-content:center;min-height:52px;text-decoration:none;font-weight:700;font-size:16px;border:1px solid var(--ink);white-space:nowrap}
+.dock a.main{flex:1.6;background:var(--accent);color:var(--accent-ink)}
+@media(max-width:760px){.dock{display:flex}}
+@media(min-width:761px){body{padding-bottom:0}}
+@media(prefers-reduced-motion:no-preference){.mast h1{animation:in 1s cubic-bezier(.16,1,.3,1) both}@keyframes in{from{opacity:0;transform:translateY(10px)}}}
+</style>
+</head>
+<body>
+<div class="note">Concept design for a new website. Sample photos, not the shop's own.</div>
+
+<header>
+  <div class="wrap">
+    <a class="mark" href="#top" data-k="name"></a>
+    <nav><a href="#menu">Menu</a><a href="#hang">Hang out</a><a href="#visit">Hours &amp; visit</a><a class="btn" data-main></a></nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="mast">
+    <div class="wrap">
+      <p class="kind" data-k="kind"></p>
+      <hr class="rule">
+      <h1 data-k="name"></h1>
+      <hr class="rule">
+      <p class="place" data-k="placeLine"></p>
+      <div class="facts">
+        <div id="openCell"><b><i class="dot"></i><span id="openNow">Checking hours</span></b><span id="todayHours"></span></div>
+        <div><a data-href="directions" target="_blank" rel="noopener"><b data-k="street"></b></a><a class="sub link" data-href="directions" target="_blank" rel="noopener">Get directions</a></div>
+        <div><a data-href="call"><b data-k="phone"></b></a><a class="sub link" data-href="call">Call</a></div>
+      </div>
+      <div class="cta"><a class="btn" data-main></a></div>
+      <div class="photo"><img id="heroImg" width="1340" height="889"><span class="stamp" data-k="stamp"></span></div>
+      <p class="lede" data-k="headline"></p>
+    </div>
+  </div>
+
+  <section class="sig">
+    <div class="wrap">
+      <div>
+        <p class="small" data-k="sigLabel"></p>
+        <h2 id="sigName"></h2>
+        <p data-k="sigText"></p>
+      </div>
+      <figure><img id="sigImg" loading="lazy" width="600" height="725"></figure>
+    </div>
+  </section>
+
+  <section class="menu" id="menu">
+    <div class="wrap">
+      <div class="sechead"><hr class="rule"><h2>Bill of fare</h2><hr class="rule"><p class="small" data-k="menuNote"></p></div>
+      <div class="groups" id="groups"></div>
+    </div>
+  </section>
+
+  <section class="hang" id="hang">
+    <div class="wrap">
+      <div>
+        <h2>Come hang out</h2>
+        <ul id="perks"></ul>
+      </div>
+      <div class="ev">
+        <h2 data-k="eventsTitle"></h2>
+        <div id="events"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="visit" id="visit">
+    <div class="wrap">
+      <div>
+        <h2>Hours</h2>
+        <table class="hours"><tbody id="hours"></tbody></table>
+        <p class="small" style="margin-top:14px" data-k="hoursNote"></p>
+      </div>
+      <div class="place">
+        <h2>Find us</h2>
+        <p data-k="address"></p>
+        <p class="small" data-k="findNote"></p>
+        <div class="acts"><a class="btn" data-href="directions" target="_blank" rel="noopener">Get directions</a><a class="link" data-href="call">Call <span data-k="phone"></span></a></div>
+        <p class="owners" data-k="owners"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="mark" href="#top" data-k="name"></a>
+    <span data-k="footerLine"></span>
+    <span id="soc"></span>
+    <p class="credit" data-k="photoCredit"></p>
+  </div>
+</footer>
+
+<nav class="dock" id="dock" aria-label="Quick actions"></nav>
+
+<script>
+{
+/* =================================================================
+   SHOP DATA: swap this one object to make the site for another shop
+   ================================================================= */
+const SHOP = {
+  "name": "J Vein Caffé",
+  "kind": "Italian espresso bar in a vintage Airstream",
+  "area": "Rose City Food Park, Portland",
+  "street": "5235 NE Sandy Blvd",
+  "address": "5235 NE Sandy Blvd, Portland, OR 97213",
+  "placeLine": "Rose City Food Park · NE Sandy Blvd · Portland, Oregon",
+  "phone": "(760) 258-6483",
+  "timeZone": "America/Los_Angeles",
+  "headline": "Italian espresso, made one cup at a time, right in front of you.",
+  "stamp": "Pulling Spella espresso",
+  "main": {
+    "label": "Get directions",
+    "link": "directions"
+  },
+  "links": {
+    "directions": "https://www.google.com/maps/dir/?api=1&destination=J+Vein+Caffe%2C+5235+NE+Sandy+Blvd%2C+Portland%2C+OR+97213"
+  },
+  "sigLabel": "Made one by one",
+  "sigName": "Shakerato",
+  "sigText": "Espresso shaken cold, then topped with whipped cream and shaved chocolate.",
+  "menu": {
+    "Espresso": [
+      {
+        "name": "Espresso",
+        "price": "2.00"
+      },
+      {
+        "name": "Cappuccino",
+        "price": "4.00"
+      },
+      {
+        "name": "Latte",
+        "price": "3.50 / 4.00 / 4.50"
+      },
+      {
+        "name": "Cortado"
+      },
+      {
+        "name": "Shakerato"
+      },
+      {
+        "name": "Affogato",
+        "desc": "Over house-made gelato."
+      },
+      {
+        "name": "Triple C",
+        "desc": "Cappuccino, hand-made cream, chocolate shavings."
+      },
+      {
+        "name": "Salted caramel latte",
+        "desc": "With our own caramel sauce."
+      }
+    ],
+    "Coffee": [
+      {
+        "name": "House brew",
+        "price": "2.00 / 2.50 / 3.00"
+      },
+      {
+        "name": "Cold brew",
+        "price": "4.00"
+      }
+    ],
+    "Tea & more": [
+      {
+        "name": "Chai",
+        "price": "4.00",
+        "desc": "Made in house."
+      },
+      {
+        "name": "Matcha",
+        "price": "4.00"
+      },
+      {
+        "name": "London Fog",
+        "price": "4.50"
+      },
+      {
+        "name": "Tea steamer",
+        "price": "4.50"
+      },
+      {
+        "name": "Tea",
+        "price": "3.00"
+      },
+      {
+        "name": "Croissants",
+        "desc": "From Bakeshop."
+      }
+    ]
+  },
+  "menuNote": "Syrups and whipped cream are made in house, and non-dairy milk is on hand. Listed prices can change.",
+  "hangOut": [
+    "Outdoor seats at the Rose City Food Park",
+    "Dogs welcome",
+    "Free parking in the lot and on the street",
+    "Every drink made to order, the way you like it"
+  ],
+  "eventsTitle": "Daily specials",
+  "events": [],
+  "eventsFollow": {
+    "text": "Today's special and any schedule changes go up on",
+    "url": "https://www.instagram.com/jveincaffe/",
+    "label": "Instagram"
+  },
+  "hours": [
+    [
+      "07:00",
+      "15:00"
+    ],
+    null,
+    null,
+    [
+      "07:00",
+      "15:00"
+    ],
+    [
+      "07:00",
+      "15:00"
+    ],
+    [
+      "07:00",
+      "15:00"
+    ],
+    [
+      "07:00",
+      "15:00"
+    ]
+  ],
+  "closedDates": [],
+  "hoursNote": "",
+  "findNote": "Walk-up Airstream at the Rose City Food Park.",
+  "owners": "Run solo by JJ since 2019.",
+  "footerLine": "Italian espresso from a vintage Airstream in Portland's Rose City Park.",
+  "social": {
+    "instagram": "https://www.instagram.com/jveincaffe/"
+  },
+  "photoCredit": "Sample photos from Unsplash (Unsplash License).",
+  "photos": {
+    "hero": {
+      "src": "img/p31.jpg",
+      "alt": "An espresso in a blue cup"
+    },
+    "signature": {
+      "src": "img/p30.jpg",
+      "alt": "An iced black coffee in a glass"
+    }
+  }
+};
+
+/* ---------------- rendering (no shop details below this line) ---------------- */
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const $ = s => document.querySelector(s);
+const tel = "tel:+1" + SHOP.phone.replace(/\D/g, "");
+const href = k => k === "call" ? tel : SHOP.links[k];
+document.querySelectorAll("[data-k]").forEach(el => { el.textContent = SHOP[el.dataset.k] ?? ""; });
+document.querySelectorAll("[data-href]").forEach(a => { a.href = href(a.dataset.href); });
+document.querySelectorAll("[data-main]").forEach(a => {
+  a.textContent = SHOP.main.label; a.href = href(SHOP.main.link);
+  if (SHOP.main.link !== "call") { a.target = "_blank"; a.rel = "noopener"; }
+});
+[["#heroImg", "hero"], ["#sigImg", "signature"], ["#bandImg", "band"]].forEach(([sel, k]) => {
+  const im = $(sel); if (!im) return;
+  if (!SHOP.photos[k]) { (im.closest(".band") || im).remove(); return; }
+  im.src = SHOP.photos[k].src; im.alt = SHOP.photos[k].alt;
+});
+const sn = $("#sigName"); if (sn) sn.textContent = SHOP.sigName;
+
+/* menu */
+$("#groups").innerHTML = Object.entries(SHOP.menu).map(([cat, items]) => `
+  <div><h3>${esc(cat)}</h3><ul>${items.map(m => `<li><div class="row"><strong>${esc(m.name)}</strong>${m.price ? `<i class="lead"></i><span class="pr">${esc(m.price)}</span>` : ""}</div>${m.desc ? `<span class="d">${esc(m.desc)}</span>` : ""}</li>`).join("")}</ul></div>`).join("");
+
+/* hang out + events (only events checked at a source) */
+$("#perks").innerHTML = SHOP.hangOut.map(p => `<li>${esc(p)}</li>`).join("");
+$("#events").innerHTML = SHOP.events.length
+  ? `<ul>${SHOP.events.map(e => `<li><b>${esc(e.what)}</b><span>${esc(e.when)}</span></li>`).join("")}</ul>
+     <p class="small src">${esc(SHOP.eventsFollow.text)} <a class="link" href="${esc(SHOP.eventsFollow.url)}" target="_blank" rel="noopener">${esc(SHOP.eventsFollow.label)}</a></p>`
+  : `<p class="follow">${esc(SHOP.eventsFollow.text)} <a class="link" href="${esc(SHOP.eventsFollow.url)}" target="_blank" rel="noopener">${esc(SHOP.eventsFollow.label)}</a></p>`;
+
+/* hours + live status in the shop's own time zone */
+const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const toMin = t => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
+const fmt = t => { let [h, m] = t.split(":").map(Number); const ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12; return h + (m ? ":" + String(m).padStart(2, "0") : "") + " " + ap; };
+const parts = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: SHOP.timeZone, weekday: "short", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).map(p => [p.type, p.value]));
+const today = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(parts.weekday);
+const now = (+parts.hour) * 60 + (+parts.minute);
+const closedToday = (SHOP.closedDates || []).includes(parts.month + "-" + parts.day);
+const hoursFor = d => (d === today && closedToday) ? null : SHOP.hours[d];
+$("#hours").innerHTML = SHOP.hours.map((h, i) =>
+  `<tr class="${i === today ? "today" : ""}"><td>${days[i]}${i === today ? " (today)" : ""}</td><td>${hoursFor(i) ? fmt(h[0]) + " – " + fmt(h[1]) : "Closed"}</td></tr>`).join("");
+const th = hoursFor(today);
+if (th && now >= toMin(th[0]) && now < toMin(th[1])) {
+  $("#openNow").textContent = "Open now"; $("#todayHours").textContent = "Today until " + fmt(th[1]);
+} else {
+  $("#openCell").classList.add("closed");
+  let n = th && now < toMin(th[0]) ? today : (today + 1) % 7, g = 0;
+  while (!SHOP.hours[n] && g++ < 7) n = (n + 1) % 7;
+  $("#openNow").textContent = "Closed now";
+  $("#todayHours").textContent = "Opens " + (n === today ? "today" : days[n]) + " at " + fmt(SHOP.hours[n][0]);
+}
+
+/* phone dock: one main button, plus call (and directions when the main button is something else) */
+const dockItems = [["Call", "call", ""]];
+dockItems.push([SHOP.main.label, SHOP.main.link, "main"]);
+if (SHOP.main.link !== "directions") dockItems.push(["Directions", "directions", ""]);
+$("#dock").innerHTML = dockItems.map(([l, k, c]) => `<a class="${c}" href="${esc(href(k))}"${k === "call" ? "" : ' target="_blank" rel="noopener"'}>${esc(l)}</a>`).join("");
+
+$("#soc").innerHTML = Object.entries(SHOP.social).filter(([, u]) => u).map(([k, u]) => `<a class="link" href="${esc(u)}" target="_blank" rel="noopener">${esc(k[0].toUpperCase() + k.slice(1))}</a>`).join(" &nbsp; ");
+
+document.title = SHOP.name + " classic website concept";
+}
+</script>
+</body>
+</html>

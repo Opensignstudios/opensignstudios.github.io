@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Grateful Bean website concept</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* MODERN SPECIALTY TEMPLATE · follows research/websites/DESIGN_RULES.md
+   All shop details live in SHOP (script at bottom). Colors: the five values below. */
+:root{
+  color-scheme:light;
+  --bg:#f4f1ea;--bg2:#e9e6dc;--ink:#14302f;--muted:#55635f;--line:#d6d2c6;
+  --brand:#1d4a4c;--onbrand:#f4f1ea;--accent:#d89a2b;
+  --heropos:50% 50%;--sigpos:50% 55%;--bandpos:50% 38%;
+  --disp:"DM Serif Display",Georgia,serif;
+  --text:"Outfit",system-ui,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--text);overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:var(--disp);font-weight:var(--dispw,400);line-height:1;margin:0;letter-spacing:var(--displs,-.02em);text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(22px,env(safe-area-inset-left))}
+.small{font-size:14px;color:var(--muted)}
+.link{text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;background:var(--brand);color:var(--onbrand);text-decoration:none;font-weight:700;font-size:16px;border-radius:2px}
+.btn:active{transform:scale(.98)}
+@media(hover:hover){.btn:hover{background:var(--ink)}.link:hover{color:var(--brand)}}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.note{font-size:12px;color:var(--muted);text-align:center;padding:7px 16px;border-bottom:1px solid var(--line)}
+
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:28px;min-height:62px}
+.mark{font-family:var(--disp);font-weight:var(--dispw,400);font-size:22px;text-decoration:none;letter-spacing:var(--displs,-.02em)}
+header nav{margin-left:auto;display:flex;gap:30px;align-items:center;font-size:15px}
+header nav a{text-decoration:none;color:var(--muted)}
+header nav a:hover{color:var(--ink)}
+header nav .btn{min-height:40px;padding:0 18px;font-size:14px;color:var(--onbrand)}
+@media(max-width:760px){header nav{display:none}}
+
+/* hero: words left, one tall photo bleeding off the right edge */
+.hero{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);min-height:min(86vh,820px)}
+.hero .words{padding:clamp(40px,7vw,96px) clamp(22px,5vw,72px) clamp(32px,4vw,56px) max(22px,calc((100vw - 1280px)/2 + 22px));display:flex;flex-direction:column}
+.hero .kind{font-size:15px;color:var(--muted);margin-bottom:22px}
+.hero h1{font-size:var(--h1,clamp(54px,7.6vw,118px));line-height:.92;max-width:10ch}
+.facts{margin-top:auto;padding-top:44px;max-width:460px}
+.facts>div{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-top:1px solid var(--line);font-size:16px}
+.facts>div:last-of-type{border-bottom:1px solid var(--line)}
+.facts span{color:var(--muted)}
+.facts a{text-decoration:none;font-weight:700;text-align:right}
+.facts a:hover{color:var(--brand)}
+.status b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:9px;vertical-align:2px}
+.status.closed b::before{background:var(--muted)}
+.facts .btn{margin-top:26px}
+.hero figure{margin:0;position:relative;overflow:hidden;background:var(--line)}
+.hero figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--heropos,50% 50%)}
+@media(prefers-reduced-motion:no-preference){.hero h1{animation:in 1s cubic-bezier(.16,1,.3,1) both}@keyframes in{from{opacity:0;transform:translateY(12px)}}}
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr;min-height:0}
+  .hero .words{padding:26px 20px 30px}
+  .hero .kind{margin-bottom:12px;font-size:14px}
+  .hero h1{font-size:var(--h1m,clamp(44px,12vw,64px))}
+  .facts{padding-top:24px;max-width:none}
+  .facts>div{padding:11px 0;font-size:15px}
+  .facts .btn{display:none}
+  .hero figure{aspect-ratio:4/3}
+}
+
+section{padding:clamp(72px,11vw,150px) 0}
+
+/* signature: the one oversized element */
+.sig .wrap{position:relative}
+.sig .label{font-size:15px;color:var(--muted);margin-bottom:14px}
+.sig h2{font-size:var(--sigsize,clamp(72px,15vw,230px));line-height:.84;color:var(--brand);position:relative;z-index:2}
+.sig .row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,6vw,96px);align-items:end;margin-top:clamp(-70px,-5vw,-28px)}
+.sig figure{margin:0;aspect-ratio:4/5;overflow:hidden;width:min(100%,420px)}
+.sig figure img{width:100%;height:100%;object-fit:cover;object-position:var(--sigpos,50% 50%)}
+.sig p{font-size:clamp(19px,1.8vw,23px);max-width:28ch;padding-bottom:12px}
+@media(max-width:760px){.sig .row{grid-template-columns:1fr;margin-top:24px}.sig figure{width:78%}}
+
+/* menu as text */
+.menu{background:var(--bg2)}
+.menu .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px;margin-bottom:48px}
+.menu h2{font-size:clamp(44px,6vw,84px)}
+.menu .top p{max-width:36ch;color:var(--muted)}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px clamp(28px,4vw,56px)}
+.groups h3{font-family:var(--text);font-weight:700;font-size:15px;letter-spacing:0;color:var(--brand);padding-bottom:10px;border-bottom:2px solid var(--brand)}
+.groups ul{list-style:none;margin:0;padding:0}
+.groups li{padding:13px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px}
+.groups li strong{font-size:17px}
+.groups li em{font-style:normal;font-variant-numeric:tabular-nums;color:var(--ink)}
+.groups li span{grid-column:1/-1;font-size:15px;color:var(--muted);line-height:1.45}
+
+/* full-bleed photo band */
+.band{height:clamp(320px,62vh,640px);overflow:hidden;padding:0}
+.band img{width:100%;height:100%;object-fit:cover;object-position:var(--bandpos,50% 50%)}
+
+/* feature: brand-colored block */
+.feature{background:var(--brand);color:var(--onbrand)}
+.feature .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,96px);align-items:end}
+.feature h2{font-size:clamp(46px,6.4vw,96px);line-height:.95}
+.feature p{font-size:19px;max-width:36ch;opacity:.92}
+@media(max-width:760px){.feature .wrap{grid-template-columns:1fr}}
+
+/* visit */
+.visit .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(40px,8vw,120px)}
+.visit h2{font-size:clamp(44px,6vw,80px);margin-bottom:30px}
+.hours{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.hours td{padding:12px 0;border-top:1px solid var(--line);vertical-align:top}
+.hours td:last-child{text-align:right;color:var(--muted)}
+.hours tr.today td{font-weight:700;color:var(--ink)}
+.addr{font-size:clamp(24px,2.6vw,32px);font-family:var(--disp);font-weight:var(--dispw,400);line-height:1.15;margin-bottom:18px}
+.visit .lines{display:flex;flex-wrap:wrap;gap:12px 26px;font-weight:700;margin-bottom:26px}
+.visit .extra{color:var(--muted);max-width:40ch}
+@media(max-width:760px){.visit .wrap{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--line);padding:42px 0 30px;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:baseline}
+footer .mark{color:var(--ink)}
+footer .credit{flex-basis:100%;font-size:12px}
+
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.dock a{flex:1;display:flex;align-items:center;justify-content:center;min-height:52px;text-decoration:none;font-weight:700;font-size:15px;border:1px solid var(--line);border-radius:2px}
+.dock a.main{flex:1.5;background:var(--brand);border-color:var(--brand);color:var(--onbrand)}
+@media(max-width:760px){.dock{display:flex}}
+@media(min-width:761px){body{padding-bottom:0}}
+</style>
+</head>
+<body>
+<div class="note">Concept design for a new website. Sample photos, not the shop's own.</div>
+
+<header>
+  <div class="wrap">
+    <a class="mark" href="#top" data-k="name"></a>
+    <nav><a href="#menu">Menu</a><a href="#visit">Hours &amp; visit</a><a class="btn" data-main></a></nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="words">
+      <p class="kind" data-k="kind"></p>
+      <h1 data-k="headline"></h1>
+      <div class="facts">
+        <div class="status" id="status"><b id="openNow">Checking hours</b><span id="todayHours"></span></div>
+        <div><span>Address</span><a data-href="directions" target="_blank" rel="noopener" data-k="street"></a></div>
+        <div id="phoneRow"><span>Phone</span><a data-href="call" data-k="phone"></a></div>
+        <a class="btn" data-main></a>
+      </div>
+    </div>
+    <figure><img id="heroImg" alt="" width="1340" height="889"></figure>
+  </div>
+
+  <section class="sig">
+    <div class="wrap">
+      <p class="label" data-k="sigLabel"></p>
+      <h2 data-k="sigName"></h2>
+      <div class="row">
+        <figure><img id="sigImg" alt="" loading="lazy" width="600" height="725"></figure>
+        <p data-k="sigText"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu" id="menu">
+    <div class="wrap">
+      <div class="top"><h2 data-k="menuTitle"></h2><p data-k="menuNote"></p></div>
+      <div class="groups" id="groups"></div>
+    </div>
+  </section>
+
+  <div class="band"><img id="bandImg" alt="" loading="lazy" width="1340" height="889"></div>
+
+  <section class="feature" id="feature">
+    <div class="wrap">
+      <h2 data-k="featureTitle"></h2>
+      <p data-k="featureText"></p>
+    </div>
+  </section>
+
+  <section class="visit" id="visit">
+    <div class="wrap">
+      <div>
+        <h2>Hours</h2>
+        <table class="hours"><tbody id="hours"></tbody></table>
+        <p class="small" style="margin-top:14px" data-k="hoursNote"></p>
+      </div>
+      <div>
+        <h2>Visit</h2>
+        <p class="addr" data-k="address"></p>
+        <div class="lines"><a class="link" data-href="directions" target="_blank" rel="noopener">Get directions</a><a class="link" data-href="call" id="callLink">Call</a></div>
+        <p class="extra" data-k="visitNote"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="mark" href="#top" data-k="name"></a>
+    <span data-k="footerLine"></span>
+    <span id="soc"></span>
+    <p class="credit" data-k="photoCredit"></p>
+  </div>
+</footer>
+
+<nav class="dock" aria-label="Quick actions" id="dock"></nav>
+
+<script>
+{
+/* =================================================================
+   SHOP DATA: swap this one object to make the site for another shop
+   ================================================================= */
+const SHOP = {
+  "name": "The Grateful Bean",
+  "kind": "Coffee house on West Eaton Road, North Chico",
+  "street": "6 W Eaton Rd, Chico",
+  "address": "6 W Eaton Rd, Chico, CA 95973",
+  "phone": "(530) 332-9250",
+  "timeZone": "America/Los_Angeles",
+  "links": {
+    "directions": "https://www.google.com/maps/dir/?api=1&destination=6+W+Eaton+Rd%2C+Chico%2C+CA+95973"
+  },
+  "social": {
+    "Website": "https://gratefulbeancoffee.com"
+  },
+  "photoCredit": "Sample photos by Emily Richards, tommao wang and Skyler Smith on Unsplash.",
+  "sigLabel": "Our specialty",
+  "sigName": "Mochas",
+  "sigText": "Hot, iced or blended. White mocha, caramel mocha and peanut butter blended.",
+  "menuTitle": "On the menu",
+  "menuNote": "Prices at the counter. Every drink can be made your way, and there's a drink of the day that changes.",
+  "menu": {
+    "Espresso bar": [
+      {
+        "name": "Espresso"
+      },
+      {
+        "name": "Cappuccino"
+      },
+      {
+        "name": "Americano"
+      },
+      {
+        "name": "Latte",
+        "desc": "Hot or iced."
+      },
+      {
+        "name": "Café au lait"
+      },
+      {
+        "name": "Chai latte"
+      }
+    ],
+    "Mochas & blended": [
+      {
+        "name": "White mocha"
+      },
+      {
+        "name": "Caramel mocha",
+        "desc": "Try it blended."
+      },
+      {
+        "name": "Peanut butter blended"
+      },
+      {
+        "name": "Hot chocolate"
+      },
+      {
+        "name": "Smoothies"
+      }
+    ],
+    "To eat": [
+      {
+        "name": "Breakfast burrito"
+      },
+      {
+        "name": "Bagel sandwiches"
+      },
+      {
+        "name": "Sandwiches & salads"
+      },
+      {
+        "name": "Pastries"
+      }
+    ]
+  },
+  "featureTitle": "Stay a while.",
+  "featureText": "There's room to spread out: tables, a couch, and corners quiet enough to study or hold a meeting.",
+  "hours": [
+    [
+      [
+        "05:30",
+        "17:00"
+      ]
+    ],
+    [
+      [
+        "05:30",
+        "17:00"
+      ]
+    ],
+    [
+      [
+        "05:30",
+        "17:00"
+      ]
+    ],
+    [
+      [
+        "05:30",
+        "17:00"
+      ]
+    ],
+    [
+      [
+        "05:30",
+        "17:00"
+      ]
+    ],
+    [
+      [
+        "05:30",
+        "17:00"
+      ]
+    ],
+    [
+      [
+        "05:30",
+        "17:00"
+      ]
+    ]
+  ],
+  "hoursNote": "Christmas Eve 5:30 AM – 1 PM. Closed Christmas Day.",
+  "visitNote": "Up on Eaton Road in North Chico. Open at 5:30 every morning.",
+  "owners": "",
+  "footerLine": "Coffee, mochas and breakfast on West Eaton Road, Chico, California.",
+  "headline": "Open at 5:30, every day.",
+  "photos": {
+    "hero": {
+      "src": "img/mocha.jpg",
+      "alt": "A hot mocha topped with whipped cream and chocolate shavings (sample photo)"
+    },
+    "signature": {
+      "src": "img/iced-mocha.jpg",
+      "alt": "An iced mocha with whipped cream and cocoa (sample photo)"
+    },
+    "band": {
+      "src": "img/couch.jpg",
+      "alt": "A leather couch and armchairs in a coffee house (sample photo)"
+    }
+  }
+};
+
+/* ---------------- rendering (no shop details below this line) ---------------- */
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const $ = s => document.querySelector(s);
+const tel = SHOP.phone ? "tel:+1" + SHOP.phone.replace(/\D/g, "") : "";
+const L = { ...SHOP.links, call: tel };
+document.title = SHOP.name + " website concept";
+document.querySelectorAll("[data-k]").forEach(el => { el.textContent = SHOP[el.dataset.k] ?? ""; });
+document.querySelectorAll("[data-href]").forEach(a => { a.href = L[a.dataset.href] || "#"; });
+/* main button: Order ahead if there is an order link, else Get directions */
+const main = L.order ? { t: "Order ahead", h: L.order } : { t: "Get directions", h: L.directions };
+document.querySelectorAll("[data-main]").forEach(a => { a.textContent = main.t; a.href = main.h; a.target = "_blank"; a.rel = "noopener"; });
+if (!SHOP.phone) { $("#phoneRow").remove(); $("#callLink").remove(); }
+$("#dock").innerHTML = (SHOP.phone ? `<a href="${esc(tel)}">Call</a>` : "") +
+  `<a class="main" href="${esc(main.h)}" target="_blank" rel="noopener">${esc(main.t)}</a>` +
+  (L.order ? `<a href="${esc(L.directions)}" target="_blank" rel="noopener">Directions</a>` : "");
+for (const [id, k] of [["#heroImg", "hero"], ["#sigImg", "signature"], ["#bandImg", "band"]]) { $(id).src = SHOP.photos[k].src; $(id).alt = SHOP.photos[k].alt; }
+if (!SHOP.featureTitle) $("#feature").remove();
+
+$("#groups").innerHTML = Object.entries(SHOP.menu).map(([cat, items]) => `
+  <div><h3>${esc(cat)}</h3><ul>${items.map(m => `<li><strong>${esc(m.name)}</strong>${m.price ? `<em>${esc(m.price)}</em>` : ""}${m.desc ? `<span>${esc(m.desc)}</span>` : ""}</li>`).join("")}</ul></div>`).join("");
+
+/* hours + live status in the shop's own time zone. hours[d] = list of [open, close] or null */
+const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const toMin = t => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
+const fmt = t => { let [h, m] = t.split(":").map(Number); const ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12; return h + (m ? ":" + String(m).padStart(2, "0") : "") + " " + ap; };
+const parts = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: SHOP.timeZone, weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).map(p => [p.type, p.value]));
+const today = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(parts.weekday);
+const now = (+parts.hour % 24) * 60 + (+parts.minute);
+const span = r => r.map(([a, b]) => fmt(a) + " – " + fmt(b)).join(", ");
+$("#hours").innerHTML = SHOP.hours.map((h, i) =>
+  `<tr class="${i === today ? "today" : ""}"><td>${days[i]}</td><td>${h ? span(h) : "Closed"}</td></tr>`).join("");
+const th = SHOP.hours[today] || [];
+const cur = th.find(([a, b]) => now >= toMin(a) && now < toMin(b));
+if (cur) {
+  $("#openNow").textContent = "Open now"; $("#todayHours").textContent = "Today " + span(th);
+} else {
+  $("#status").classList.add("closed");
+  const later = th.find(([a]) => now < toMin(a));
+  let msg;
+  if (later) msg = "Opens today " + fmt(later[0]);
+  else { let n = (today + 1) % 7, g = 0; while (!SHOP.hours[n] && g++ < 7) n = (n + 1) % 7; msg = "Opens " + (n === (today + 1) % 7 ? "tomorrow" : days[n]) + " " + fmt(SHOP.hours[n][0][0]); }
+  $("#openNow").textContent = "Closed now"; $("#todayHours").textContent = msg;
+}
+$("#soc").innerHTML = Object.entries(SHOP.social).filter(([, u]) => u).map(([k, u]) => `<a class="link" href="${esc(u)}" target="_blank" rel="noopener">${esc(k)}</a>`).join(" ");
+}
+</script>
+</body>
+</html>

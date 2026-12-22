@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Back To The Grind website concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,700&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   ARTSY / BOOKISH TEMPLATE · MODERN · follows research/websites/DESIGN_RULES.md
+   All shop details live in SHOP (script at bottom). Colors: dark red from the shop's canopy, off-white from its window lettering, brick-dark ink; mustard accent chosen.
+   ============================================================ */
+:root{
+  color-scheme:light;
+  --paper:#efe6d6;   /* page */
+  --ink:#221714;       /* text */
+  --brand:#7a2229;   /* the shop's main color: bands, rules, headings */
+  --accent:#e3b23c; /* main button, open signal, one highlight */
+  --on-accent:#241a08;
+  --muted:#665650;
+  --line:#d8c9b4;
+  --display:'Bodoni Moda',Didot,serif;
+  --text:'Work Sans',sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--text);overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+/* paper grain, drawn in CSS: no image file */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.07;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1;margin:0;letter-spacing:-.025em;text-wrap:balance;font-variation-settings:"opsz" 20}
+p{margin:0;text-wrap:pretty}
+a{color:inherit}
+img{display:block;max-width:100%}
+ul{list-style:none;margin:0;padding:0}
+.wrap{max-width:1220px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left))}
+.small{font-size:14px;color:var(--muted)}
+.link{text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;background:var(--accent);color:var(--on-accent);text-decoration:none;font-weight:700;font-size:16px;border-radius:2px;border:1.5px solid var(--ink)}
+.btn:active{transform:translateY(1px)}
+@media(hover:hover){.btn:hover{filter:brightness(1.06)}.link:hover{color:var(--brand)}}
+a:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+.note{font-size:12px;text-align:center;padding:7px 16px;background:var(--ink);color:var(--paper)}
+
+header{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1.5px solid var(--ink)}
+header .wrap{display:flex;align-items:center;gap:24px;min-height:60px}
+.mark{font-family:var(--display);font-weight:700;font-size:24px;text-decoration:none;line-height:1.05}
+header nav{margin-left:auto;display:flex;gap:26px;align-items:center;font-size:15px}
+header nav a{text-decoration:none}
+header nav a:not(.btn):hover{color:var(--brand)}
+header nav .btn{min-height:40px;padding:0 16px;font-size:14px}
+@media(max-width:780px){header nav{display:none}}
+
+/* hero: words + the first-seconds facts on the left, one tall photo right */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);padding-top:clamp(28px,6vw,80px);padding-bottom:clamp(40px,7vw,96px);align-items:end}
+.kicker{font-size:15px;color:var(--brand);font-weight:600;margin-bottom:14px}
+.hero h1{font-size:clamp(42px,7.6vw,104px);line-height:.94;max-width:12ch}
+.lede{font-size:clamp(17px,2vw,20px);max-width:38ch;margin-top:20px}
+.facts{margin-top:28px;border-top:1.5px solid var(--ink);max-width:560px}
+.facts li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line)}
+.facts li>b{font-weight:700}
+.facts li>span,.facts li>a{font-size:15px;text-align:right}
+.status b::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#3f9a62;margin-right:9px;vertical-align:1px}
+.status.closed b::before{background:#c4553f}
+.hero .btn{margin-top:26px}
+.hero figure{margin:0;position:relative;isolation:isolate}
+.hero figure img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 40%}
+.hero figure::after{content:"";position:absolute;inset:14px -14px -14px 14px;border:1.5px solid var(--brand);z-index:-1}
+@media(prefers-reduced-motion:no-preference){.hero h1,.kicker,.lede{animation:in .8s cubic-bezier(.16,1,.3,1) both}.lede{animation-delay:.08s}@keyframes in{from{opacity:0;transform:translateY(12px)}}}
+@media(max-width:780px){
+  .hero .wrap{grid-template-columns:1fr;padding-top:22px;gap:36px}
+  .lede{margin-top:14px}
+  .facts{margin-top:20px}
+  .hero .btn{display:none}
+  .facts li{grid-template-columns:1fr;gap:0;padding:9px 0}
+  .facts li>span,.facts li>a{text-align:left;justify-self:start}
+  .hero figure{width:86%;justify-self:end;margin-right:14px}
+  .hero figure img{aspect-ratio:1/1}
+}
+
+section{padding:clamp(64px,10vw,128px) 0}
+
+/* the one oversized thing */
+.odd{background:var(--brand);color:var(--paper);overflow:hidden;padding:clamp(48px,8vw,96px) 0}
+.odd .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,22ch);gap:24px 48px;align-items:end}
+.odd .big{font-family:var(--display);font-weight:700;font-size:clamp(92px,20vw,290px);line-height:.82;letter-spacing:-.03em;overflow-wrap:anywhere}
+.odd .label{font-size:15px;margin-bottom:12px}
+.odd p.t{font-size:19px}
+@media(max-width:780px){.odd .wrap{grid-template-columns:1fr}}
+
+/* menu */
+.menu .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(40px,7vw,96px);align-items:start}
+.menu h2,.feat h2,.events h2,.visit h2{font-size:clamp(42px,6vw,80px);margin-bottom:34px}
+.groups{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.group h3{font-size:24px;color:var(--brand);padding-bottom:10px;border-bottom:1.5px solid var(--ink)}
+.group li{padding:13px 0;border-bottom:1px solid var(--line)}
+.group li strong{display:block;font-size:18px}
+.group li span{font-size:15px;color:var(--muted)}
+.menu .after{margin-top:28px;max-width:52ch}
+.menu figure{margin:0;position:sticky;top:90px}
+.menu figure img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 50%}
+@media(min-width:861px){.menu.nofig .wrap{grid-template-columns:minmax(0,1fr)}.menu.nofig .groups{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}}
+@media(max-width:860px){.menu .wrap,.groups{grid-template-columns:1fr}.menu figure{position:static}.menu figure img{aspect-ratio:4/3}}
+
+/* feature: books / downstairs / the space */
+.feat{border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}
+.feat .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,88px)}
+.feat p.t{font-size:clamp(19px,2.2vw,23px);line-height:1.5}
+.feat ul{margin-top:8px}
+.feat li{padding:14px 0 14px 28px;border-bottom:1px solid var(--line);position:relative}
+.feat li::before{content:"";position:absolute;left:0;top:26px;width:14px;height:1.5px;background:var(--brand)}
+@media(max-width:780px){.feat .wrap{grid-template-columns:1fr}}
+
+/* events */
+.events .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,88px)}
+.events li{display:grid;grid-template-columns:minmax(0,14ch) minmax(0,1fr);gap:6px 28px;padding:18px 0;border-top:1px solid var(--line)}
+.events li strong{font-family:var(--display);font-weight:700;font-size:24px;line-height:1.1}
+.events .follow{margin-top:22px;font-size:18px}
+@media(max-width:780px){.events .wrap{grid-template-columns:1fr}.events li{grid-template-columns:1fr}}
+
+/* visit */
+.visit{background:var(--ink);color:var(--paper)}
+.visit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,8vw,112px)}
+.hours{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.hours td{padding:12px 0;border-top:1px solid rgb(255 255 255/.16)}
+.hours td:last-child{text-align:right}
+.hours tr.today td{font-weight:700;color:var(--accent)}
+.visit .addr{font-size:clamp(22px,2.6vw,30px);font-family:var(--display);font-weight:700;line-height:1.2;margin-bottom:18px}
+.visit .row{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;margin-bottom:30px}
+.visit .story{font-size:18px;max-width:40ch;padding-top:26px;border-top:1px solid rgb(255 255 255/.16)}
+.visit .hn{margin-top:14px;font-size:14px}
+@media(max-width:780px){.visit .wrap{grid-template-columns:1fr}}
+
+footer{padding:36px 0 30px;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:baseline}
+footer .credit{flex-basis:100%;font-size:12px;color:var(--muted)}
+
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--paper);border-top:1.5px solid var(--ink)}
+.dock a{flex:1;display:flex;align-items:center;justify-content:center;min-height:52px;text-decoration:none;font-weight:700;font-size:15px;border:1.5px solid var(--ink);border-radius:2px;text-align:center;padding:0 6px;line-height:1.15}
+.dock a.main{flex:1.6;background:var(--accent);color:var(--on-accent)}
+@media(max-width:780px){.dock{display:flex}}
+@media(min-width:781px){body{padding-bottom:0}}
+</style>
+</head>
+<body>
+<div class="note">Concept design for a new website. Sample photos, not the shop's own.</div>
+
+<header>
+  <div class="wrap">
+    <a class="mark" href="#top" data-k="name"></a>
+    <nav><a href="#menu">Menu</a><a href="#feat" data-k="featNav"></a><a href="#events" data-k="eventsNav"></a><a href="#visit">Hours &amp; visit</a><a class="btn" data-href="main" data-main></a></nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" style="padding:0">
+    <div class="wrap">
+      <div>
+        <p class="kicker" data-k="kind"></p>
+        <h1 data-k="headline"></h1>
+        <p class="lede" data-k="lede"></p>
+        <ul class="facts">
+          <li class="status"><b data-state>Checking hours</b><span data-detail></span></li>
+          <li><b data-k="street"></b><a class="link" data-href="directions">Open in Maps</a></li>
+          <li><b>Call us</b><a class="link" data-href="call" data-phone></a></li>
+        </ul>
+        <a class="btn" data-href="main" data-main></a>
+      </div>
+      <figure><img data-photo="hero" width="600" height="725"></figure>
+    </div>
+  </section>
+
+  <div class="odd">
+    <div class="wrap">
+      <div class="big" data-k="oddBig"></div>
+      <div><p class="label" data-k="oddLabel"></p><p class="t" data-k="oddText"></p></div>
+    </div>
+  </div>
+
+  <section class="menu" id="menu">
+    <div class="wrap">
+      <div>
+        <h2 data-k="menuTitle"></h2>
+        <div class="groups" id="groups"></div>
+        <p class="small after" data-k="menuNote"></p>
+      </div>
+      <figure><img data-photo="menu" loading="lazy" width="1340" height="889"></figure>
+    </div>
+  </section>
+
+  <section class="feat" id="feat">
+    <div class="wrap">
+      <h2 data-k="featTitle"></h2>
+      <div><p class="t" data-k="featText"></p><ul id="featPoints"></ul></div>
+    </div>
+  </section>
+
+  <section class="events" id="events">
+    <div class="wrap">
+      <h2 data-k="eventsTitle"></h2>
+      <div><ul id="evList"></ul><p class="follow" id="evFollow"></p></div>
+    </div>
+  </section>
+
+  <section class="visit" id="visit">
+    <div class="wrap">
+      <div>
+        <h2>Hours</h2>
+        <table class="hours"><tbody id="hours"></tbody></table>
+        <p class="hn" data-k="hoursNote"></p>
+      </div>
+      <div>
+        <h2>Visit</h2>
+        <p class="addr" data-k="address"></p>
+        <div class="row"><a class="btn" data-href="directions">Get directions</a><a class="link" data-href="call" data-phone></a></div>
+        <p class="story" data-k="story"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span data-k="footerLine"></span>
+    <span id="soc"></span>
+    <p class="credit" data-k="photoCredit"></p>
+  </div>
+</footer>
+
+<nav class="dock" aria-label="Quick actions">
+  <a data-href="call">Call</a>
+  <a class="main" data-href="main" data-main></a>
+  <a id="dockDir" data-href="directions">Directions</a>
+</nav>
+
+<script>
+{
+/* =================================================================
+   SHOP DATA: swap this one object to make the site for another shop
+   ================================================================= */
+const SHOP = {
+  "name": "Back To The Grind",
+  "kind": "Coffeehouse and stage on University Ave, downtown Riverside",
+  "headline": "Coffee upstairs. A stage downstairs.",
+  "classicHeadline": "Pull up a worn-in couch.",
+  "lede": "Books on the walls, local art on the brick, and coffee, food, beer and wine until 9 most nights.",
+  "street": "3575 University Ave",
+  "address": "3575 University Ave, Riverside, CA 92501",
+  "phone": "(951) 784-0800",
+  "timeZone": "America/Los_Angeles",
+  "hours": [
+    [
+      "09:00",
+      "17:00"
+    ],
+    [
+      "08:00",
+      "21:00"
+    ],
+    [
+      "08:00",
+      "21:00"
+    ],
+    [
+      "08:00",
+      "21:00"
+    ],
+    [
+      "08:00",
+      "21:00"
+    ],
+    [
+      "08:00",
+      "21:00"
+    ],
+    [
+      "09:00",
+      "21:00"
+    ]
+  ],
+  "hoursNote": "Closed Christmas Day and New Year's Day.",
+  "main": {
+    "label": "Get directions",
+    "url": "https://www.google.com/maps/dir/?api=1&destination=3575+University+Ave+Riverside+CA+92501"
+  },
+  "links": {
+    "directions": "https://www.google.com/maps/dir/?api=1&destination=3575+University+Ave+Riverside+CA+92501"
+  },
+  "social": {
+    "Facebook": "https://www.facebook.com/backtothegrind/"
+  },
+  "oddLabel": "On University Avenue since",
+  "oddBig": "1996",
+  "oddText": "Darren Conkerite and a friend opened the Grind in 1996, in the old Lane's Country Store space. It was one of the first coffee houses in Riverside, and Darren still comes in most days.",
+  "stamp": "Est. 1996 · University Ave",
+  "menuTitle": "At the counter",
+  "menu": {
+    "Coffee": [
+      {
+        "name": "Back to the Grind blend",
+        "desc": "The house coffee."
+      },
+      {
+        "name": "Cappuccino",
+        "desc": ""
+      },
+      {
+        "name": "Vanilla latte",
+        "desc": ""
+      },
+      {
+        "name": "Hazelnut mocha",
+        "desc": ""
+      },
+      {
+        "name": "Iced white chocolate mocha",
+        "desc": ""
+      }
+    ],
+    "Smoothies, beer & wine": [
+      {
+        "name": "Kindergarten Special",
+        "desc": "Peanut butter, banana, blueberries, raspberries, strawberries, almond milk and raspberry juice."
+      },
+      {
+        "name": "Beer and wine",
+        "desc": ""
+      },
+      {
+        "name": "Ice cream",
+        "desc": ""
+      }
+    ],
+    "Food": [
+      {
+        "name": "Tuna sandwich",
+        "desc": ""
+      },
+      {
+        "name": "Bagel with cream cheese",
+        "desc": ""
+      },
+      {
+        "name": "Croissant",
+        "desc": ""
+      },
+      {
+        "name": "Vegan pizza",
+        "desc": ""
+      },
+      {
+        "name": "The vegan menu",
+        "desc": "Vegan drinks, pastries and plates of their own."
+      }
+    ]
+  },
+  "menuNote": "Coffee and tea are also sold in bulk. Ask at the counter for prices.",
+  "featNav": "Downstairs",
+  "featTitle": "Downstairs",
+  "featText": "Under the cafe there's a stage, a pool table and room to hang out. That's where the open mics, magic shows and concerts happen.",
+  "feature": {
+    "points": [
+      "Upstairs: brick walls, local art and hand-painted tables.",
+      "Shelves of books and board games to use while you're here.",
+      "Two outdoor patios. Dogs welcome outside.",
+      "An all-ages, queer-friendly space."
+    ]
+  },
+  "eventsNav": "Events",
+  "eventsTitle": "What's on",
+  "events": {
+    "items": [
+      {
+        "name": "Open mic",
+        "desc": "A long-running open mic downstairs for music, comedy and poetry."
+      },
+      {
+        "name": "Magic shows",
+        "desc": "A weekly magic show, plus mentalists and specialty acts one Saturday a month."
+      },
+      {
+        "name": "Music and art",
+        "desc": "Concerts and art shows through the year."
+      }
+    ],
+    "follow": {
+      "text": "For dates and lineups, check our Facebook page.",
+      "label": "Back To The Grind on Facebook",
+      "url": "https://www.facebook.com/backtothegrind/"
+    }
+  },
+  "story": "Counter service, no reservations. Bring a laptop, a friend or a book.",
+  "footerLine": "Coffeehouse, cafe and stage in downtown Riverside, California.",
+  "photoCredit": "Sample photos from Unsplash (Unsplash License).",
+  "photos": {
+    "hero": "img/p8.jpg",
+    "menu": "img/p59.jpg"
+  },
+  "photoAlt": {
+    "hero": "A busy cafe counter full of plants",
+    "menu": "A bowl of fresh fruit"
+  }
+};
+
+/* ---------------- rendering (no shop details below this line) ---------------- */
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const $ = s => document.querySelector(s);
+const tel = "tel:+1" + SHOP.phone.replace(/\D/g, "");
+const hrefFor = k => k === "call" ? tel : k === "main" ? SHOP.main.url : SHOP.links[k];
+document.querySelectorAll("[data-k]").forEach(el => { el.textContent = SHOP[el.dataset.k] ?? ""; });
+document.querySelectorAll("[data-href]").forEach(a => {
+  const k = a.dataset.href; a.href = hrefFor(k);
+  if (k !== "call") { a.target = "_blank"; a.rel = "noopener"; }
+});
+document.querySelectorAll("[data-main]").forEach(a => { a.textContent = SHOP.main.label; });
+document.querySelectorAll("[data-phone]").forEach(a => { a.textContent = SHOP.phone; });
+document.querySelectorAll("img[data-photo]").forEach(img => {
+  const k = img.dataset.photo;
+  if (!SHOP.photos[k]) { img.closest("section").classList.add("nofig"); (img.closest("figure") || img).remove(); return; }
+  img.src = SHOP.photos[k]; img.alt = SHOP.photoAlt[k] || "";
+});
+
+/* menu as real text */
+$("#groups").innerHTML = Object.entries(SHOP.menu).map(([cat, items]) => `
+  <div class="group"><h3>${esc(cat)}</h3><ul>${items.map(m => `<li><strong>${esc(m.name)}</strong>${m.desc ? `<span>${esc(m.desc)}</span>` : ""}</li>`).join("")}</ul></div>`).join("");
+
+/* feature block */
+$("#featPoints").innerHTML = SHOP.feature.points.map(p => `<li>${esc(p)}</li>`).join("");
+
+/* events: only ones we could check; otherwise point to their real page */
+const ev = SHOP.events;
+$("#evList").innerHTML = ev.items.map(e => `<li><strong>${esc(e.name)}</strong><span>${esc(e.desc)}</span></li>`).join("");
+if (!ev.items.length) $("#evList").remove();
+$("#evFollow").innerHTML = ev.follow ? `${esc(ev.follow.text)} <a class="link" href="${esc(ev.follow.url)}" target="_blank" rel="noopener">${esc(ev.follow.label)}</a>` : "";
+
+/* hours + live open/closed in the shop's own time zone */
+const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const toMin = t => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
+const fmt = t => { let [h, m] = t.split(":").map(Number); const ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12; return h + (m ? ":" + String(m).padStart(2, "0") : "") + " " + ap; };
+const parts = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: SHOP.timeZone, weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).map(p => [p.type, p.value]));
+const today = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(parts.weekday);
+const now = (+parts.hour % 24) * 60 + (+parts.minute);
+$("#hours").innerHTML = SHOP.hours.map((h, i) =>
+  `<tr class="${i === today ? "today" : ""}"><td>${days[i]}${i === today ? " (today)" : ""}</td><td>${h ? fmt(h[0]) + " – " + fmt(h[1]) : "Closed"}</td></tr>`).join("");
+const th = SHOP.hours[today];
+let state, detail;
+if (th && now >= toMin(th[0]) && now < toMin(th[1])) {
+  state = "Open now"; detail = "Today " + fmt(th[0]) + " – " + fmt(th[1]);
+} else {
+  let n = th && now < toMin(th[0]) ? today : (today + 1) % 7, g = 0;
+  while (!SHOP.hours[n] && g++ < 7) n = (n + 1) % 7;
+  state = "Closed now";
+  detail = (th ? "Today " + fmt(th[0]) + " – " + fmt(th[1]) + ". " : "Closed today. ") +
+    "Opens " + (n === today ? "today" : n === (today + 1) % 7 ? "tomorrow" : days[n]) + " at " + fmt(SHOP.hours[n][0]) + ".";
+  document.querySelectorAll(".status").forEach(el => el.classList.add("closed"));
+}
+document.querySelectorAll("[data-state]").forEach(el => { el.textContent = state; });
+document.querySelectorAll("[data-detail]").forEach(el => { el.textContent = detail; });
+
+/* social links: empty ones stay hidden */
+$("#soc").innerHTML = Object.entries(SHOP.social).filter(([, u]) => u).map(([k, u]) => `<a class="link" href="${esc(u)}" target="_blank" rel="noopener">${esc(k)}</a>`).join(" ");
+
+/* phone dock: Call + main button, plus Directions when the main button is something else */
+if (SHOP.main.url === SHOP.links.directions) $("#dockDir").remove();
+
+}
+</script>
+</body>
+</html>

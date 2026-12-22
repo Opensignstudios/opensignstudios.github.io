@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cravings pdx website concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Hanken+Grotesk:wght@400;700&family=Fraunces:wght@700&display=swap" rel="stylesheet">
+<style>
+/* CLASSIC DRIVE-THRU TEMPLATE. Follows research/websites/DESIGN_RULES.md.
+   All shop details live in SHOP (script at bottom). Colors below come from the shop's own stand, sign or cups. */
+:root{
+  color-scheme:dark;
+  --bg:#1E1D1C;
+  --bg2:#2e231e;
+  --bg3:#141312;
+  --ink:#f9f6f2;
+  --ink2:#dad8d4;
+  --muted:#aaa8a5;
+  --line:#41403e;
+  --accent:#C0582B;
+  --on-accent:#ffffff;
+  --accent-ink:#ce7c5a;
+  --bg-rgb:30 29 28;
+  --logo:"Fraunces",Georgia,serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1;margin:0;letter-spacing:-.015em;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left))}
+.small{font-size:14px;color:var(--muted)}
+.link{text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px;font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;background:var(--accent);color:var(--on-accent);text-decoration:none;font-weight:700;font-size:16px;border-radius:3px}
+@media(hover:hover){.btn:hover{filter:brightness(1.08)}.link:hover{color:var(--accent)}}
+.btn:active{transform:scale(.98)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.note{font-size:12px;color:var(--muted);text-align:center;padding:7px 16px;background:var(--bg3)}
+[hidden]{display:none!important}
+
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:28px;min-height:60px}
+.mark{font-family:var(--logo);font-size:26px;text-decoration:none;line-height:1.1;white-space:nowrap}
+header nav{margin-left:auto;display:flex;gap:28px;align-items:center;font-size:15px}
+header nav a{text-decoration:none;color:var(--muted)}
+header nav a:hover{color:var(--ink)}
+header nav .btn{min-height:40px;padding:0 18px;font-size:14px;color:var(--on-accent)}
+@media(max-width:760px){header nav{display:none}}
+
+.hero{position:relative;min-height:min(72vh,720px);display:flex;align-items:flex-end;isolation:isolate}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;z-index:-2}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgb(var(--bg-rgb)/.15) 25%,rgb(var(--bg-rgb)/.94) 100%)}
+.hero .wrap{width:100%;padding-bottom:clamp(28px,5vw,56px)}
+.hero .small{color:var(--ink);opacity:.85;margin-bottom:14px}
+.hero h1{font-size:clamp(50px,9vw,124px);max-width:12ch}
+@media(prefers-reduced-motion:no-preference){.hero h1,.hero .small{animation:in .9s cubic-bezier(.16,1,.3,1) both}.hero .small{animation-delay:.1s}@keyframes in{from{opacity:0;transform:translateY(14px)}}}
+@media(max-width:760px){.hero{min-height:46vh}.hero h1{font-size:clamp(44px,13vw,64px)}}
+
+.info{border-bottom:1px solid var(--line)}
+.info .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;align-items:stretch}
+.info .cell{padding:22px 24px 22px 0;margin-right:24px;border-right:1px solid var(--line)}
+.info .cell:nth-child(3){border-right:0}
+.info b{display:block;font-size:17px}
+.info .open b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#7fd19b;margin-right:9px;vertical-align:2px}
+.info .open.closed b::before{background:#e3846f}
+.info .cell span,.info .cell a{font-size:15px;color:var(--muted)}
+.info .go{display:flex;align-items:center}
+@media(max-width:760px){
+  .info .wrap{grid-template-columns:1fr 1fr;padding-top:6px}
+  .info .cell{padding:14px 0;margin:0;border-right:0;border-bottom:1px solid var(--line)}
+  .info .open{grid-column:1/-1}
+  .info .cell:nth-child(2){padding-right:12px}
+  .info .go{display:none}
+  .info .cell:nth-child(2),.info .cell:nth-child(3){border-bottom:0}
+}
+
+section{padding:clamp(64px,10vw,128px) 0}
+.sig .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:center}
+.sig .words{position:relative;z-index:2}
+.sig .small{margin-bottom:10px}
+.sig h2{font-size:clamp(64px,12vw,196px);line-height:.88;letter-spacing:-.03em;margin-right:-22%;color:var(--accent-ink)}
+.sig p{font-size:19px;max-width:32ch;margin-top:26px;color:var(--ink2)}
+.sig figure{margin:0;aspect-ratio:4/5;overflow:hidden}
+.sig figure img{width:100%;height:100%;object-fit:cover}
+@media(max-width:760px){.sig .wrap{grid-template-columns:1fr}.sig h2{margin-right:0;font-size:clamp(52px,15vw,96px)}.sig figure{order:-1;margin-bottom:28px;aspect-ratio:1/1;width:82%;justify-self:end}}
+
+.menu{background:var(--bg2)}
+.menu .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(40px,7vw,96px)}
+.menu h2{font-size:clamp(44px,6vw,76px);margin-bottom:40px}
+.menu .groups{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.menu .groups.three{grid-template-columns:1fr}
+.menu h3{font-size:22px;color:var(--accent-ink);margin-bottom:10px}
+.menu ul{list-style:none;margin:0;padding:0}
+.menu li{padding:13px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px}
+.menu li strong{font-size:18px}
+.menu li em{font-style:normal;font-variant-numeric:tabular-nums;color:var(--ink2);font-size:16px}
+.menu li span{grid-column:1/-1;font-size:15px;color:var(--muted)}
+.menu .after{margin-top:30px}
+.menu figure{margin:0;align-self:start;position:sticky;top:90px;aspect-ratio:4/5;overflow:hidden}
+.menu figure img{width:100%;height:100%;object-fit:cover}
+@media(max-width:860px){.menu .wrap,.menu .groups{grid-template-columns:1fr}.menu figure{position:static;aspect-ratio:4/3}}
+
+.feat{padding:0}
+.feat .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.feat figure{margin:0;min-height:520px;overflow:hidden}
+.feat figure img{width:100%;height:100%;object-fit:cover}
+.feat .text{padding:clamp(48px,8vw,112px) clamp(24px,6vw,88px);align-self:center;max-width:620px}
+.feat h2{font-size:clamp(44px,5.6vw,72px)}
+.feat p{color:var(--ink2);margin:20px 0 30px;font-size:18px}
+@media(max-width:760px){.feat .split{grid-template-columns:1fr}.feat figure{min-height:0;aspect-ratio:4/3}.feat .text{padding:40px 20px 56px}}
+
+.visit .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(40px,8vw,112px)}
+.visit h2{font-size:clamp(44px,6vw,76px);margin-bottom:28px}
+.hours{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.hours td{padding:12px 0;border-top:1px solid var(--line)}
+.hours td:last-child{text-align:right;color:var(--muted)}
+.hours tr.today td{font-weight:700;color:var(--ink)}
+.place{padding:18px 0;border-top:1px solid var(--line)}
+.place h3{font-size:24px;margin-bottom:6px}
+.place p{color:var(--muted);margin-bottom:10px}
+.owners{margin-top:34px;font-size:18px;color:var(--ink2);max-width:34ch}
+@media(max-width:760px){.visit .wrap{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--line);padding:40px 0 30px;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:baseline}
+footer .mark{color:var(--ink)}
+footer .credit{flex-basis:100%;font-size:13px;opacity:.8}
+
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.dock a{flex:1;display:flex;align-items:center;justify-content:center;min-height:52px;text-decoration:none;font-weight:700;font-size:15px;border:1px solid var(--line);border-radius:3px}
+.dock a.main{flex:1.4;background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+@media(max-width:760px){.dock{display:flex}}
+@media(min-width:761px){body{padding-bottom:0}}
+</style>
+</head>
+<body>
+<div class="note">Concept design for a new website. Sample photos, not the shop's own.</div>
+
+<header>
+  <div class="wrap">
+    <a class="mark" href="#top" data-k="name"></a>
+    <nav><a href="#menu">Menu</a><a href="#visit">Hours &amp; visit</a><a class="btn" data-href="main" target="_blank" rel="noopener" data-k="mainLabel"></a></nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" style="padding:0">
+    <img id="heroImg" alt="" width="1300" height="860">
+    <div class="wrap">
+      <p class="small" data-k="kicker"></p>
+      <h1 data-k="headline"></h1>
+    </div>
+  </section>
+
+  <div class="info">
+    <div class="wrap">
+      <div class="cell open" id="openCell"><b id="openNow">Checking hours</b><span id="todayHours"></span></div>
+      <div class="cell"><b data-k="street"></b><a class="link" data-href="directions" target="_blank" rel="noopener">Get directions</a></div>
+      <div class="cell" id="phoneCell"><b data-k="phone"></b><a class="link" data-href="call">Call the window</a></div>
+      <div class="go"><a class="btn" data-href="main" target="_blank" rel="noopener" data-k="mainLabel"></a></div>
+    </div>
+  </div>
+
+  <section class="sig">
+    <div class="wrap">
+      <div class="words">
+        <p class="small" id="sigLabel"></p>
+        <h2 id="sigName"></h2>
+        <p id="sigText"></p>
+      </div>
+      <figure><img id="sigImg" alt="" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="menu" id="menu">
+    <div class="wrap">
+      <div>
+        <h2>What we pour</h2>
+        <div class="groups" id="groups"></div>
+        <p class="small after" data-k="menuNote"></p>
+      </div>
+      <figure><img id="menuImg" alt="" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="feat" id="feat" hidden>
+    <div class="split">
+      <figure><img id="featImg" alt="" loading="lazy"></figure>
+      <div class="text">
+        <h2 id="featTitle"></h2>
+        <p id="featText"></p>
+        <a class="btn" id="featBtn" target="_blank" rel="noopener" hidden></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="visit" id="visit">
+    <div class="wrap">
+      <div>
+        <h2>Hours</h2>
+        <table class="hours"><tbody id="hours"></tbody></table>
+        <p class="small" style="margin-top:14px" data-k="note"></p>
+      </div>
+      <div>
+        <h2>Visit</h2>
+        <div id="locs"></div>
+        <p class="owners" data-k="owners"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="mark" href="#top" data-k="name"></a>
+    <span data-k="footerLine"></span>
+    <span id="soc"></span>
+    <p class="credit" data-k="photoCredit"></p>
+  </div>
+</footer>
+
+<nav class="dock" aria-label="Quick actions" id="dock"></nav>
+
+<script>
+{
+/* SHOP DATA: swap this one object to make the site for another shop */
+const SHOP = {
+  "name": "Cravings pdx",
+  "kicker": "Drive-thru on SW Barbur, Portland",
+  "headline": "Vegan-friendly, always.",
+  "modernHead": [
+    "Stumptown coffee.",
+    "Vegan options."
+  ],
+  "tagline": "Stumptown espresso, named lattes and breakfast sandwiches, with vegan and gluten-free choices.",
+  "street": "9620 SW Barbur Blvd",
+  "city": "Portland, OR",
+  "phone": "(503) 344-7258",
+  "timeZone": "America/Los_Angeles",
+  "order": null,
+  "directions": "https://www.google.com/maps/dir/?api=1&destination=9620+SW+Barbur+Blvd%2C+Portland%2C+OR+97219",
+  "photos": {
+    "hero": {
+      "src": "img/art1.jpg",
+      "alt": "A latte with latte art (sample photo)"
+    },
+    "sig": {
+      "src": "img/art3.jpg",
+      "alt": "A latte seen from above (sample photo)"
+    },
+    "menu": {
+      "src": "img/bag2.jpg",
+      "alt": "A breakfast sandwich with egg and bacon (sample photo)"
+    }
+  },
+  "photoCredit": "Sample photos by Tabitha Turner, Nathan Dumlao and Seb Reivers on Unsplash. They are placeholders, not photos of the shop.",
+  "social": {},
+  "sig": {
+    "label": "Ask for it by name",
+    "name": "Raspberry Danish Latte",
+    "text": "Raspberry and a cream cheese topping. Vegan cold foam if you like."
+  },
+  "menu": {
+    "Lattes & mochas": [
+      {
+        "name": "Love Potion Latte",
+        "desc": ""
+      },
+      {
+        "name": "Cheap Date Mocha",
+        "desc": ""
+      },
+      {
+        "name": "Kiss from a Rose Chai Latte",
+        "desc": ""
+      },
+      {
+        "name": "Java Cherry Chip",
+        "desc": ""
+      },
+      {
+        "name": "Maple Bar",
+        "desc": ""
+      },
+      {
+        "name": "Raspberry Danish Latte",
+        "desc": ""
+      },
+      {
+        "name": "Toasted Pumpkin Latte",
+        "desc": "Seasonal"
+      },
+      {
+        "name": "Hot chocolate",
+        "desc": "Can be made vegan"
+      }
+    ],
+    "Breakfast": [
+      {
+        "name": "Vegan breakfast sandwich",
+        "desc": "Plant-based egg, tempeh bacon or veggie sausage"
+      },
+      {
+        "name": "Cheezy BLT",
+        "desc": "Can be made vegan"
+      },
+      {
+        "name": "Breakfast sandwiches",
+        "desc": "Gluten-free bread on hand"
+      },
+      {
+        "name": "Vegan donuts",
+        "desc": ""
+      }
+    ]
+  },
+  "menuNote": "Ask at the window for prices and today's specials.",
+  "feature": null,
+  "hours": [
+    null,
+    [
+      "07:00",
+      "14:00"
+    ],
+    [
+      "07:00",
+      "14:00"
+    ],
+    [
+      "07:00",
+      "14:00"
+    ],
+    [
+      "07:00",
+      "14:00"
+    ],
+    [
+      "07:00",
+      "14:00"
+    ],
+    [
+      "07:00",
+      "14:00"
+    ]
+  ],
+  "locations": [
+    {
+      "name": "The drive-thru",
+      "addr": "9620 SW Barbur Blvd, Portland, OR 97219",
+      "dir": "https://www.google.com/maps/dir/?api=1&destination=9620+SW+Barbur+Blvd%2C+Portland%2C+OR+97219"
+    }
+  ],
+  "owners": "",
+  "note": "Closed Sundays.",
+  "footerLine": "Stumptown espresso, named lattes and breakfast sandwiches, with vegan and gluten-free choices. Portland, OR."
+};
+
+/* rendering (no shop details below this line) */
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const $ = s => document.querySelector(s);
+const tel = SHOP.phone ? "tel:+1" + SHOP.phone.replace(/\D/g, "") : "";
+const links = { directions: SHOP.directions, main: SHOP.order || SHOP.directions, call: tel };
+SHOP.mainLabel = SHOP.order ? "Order ahead" : "Get directions";
+document.querySelectorAll("[data-k]").forEach(el => { el.textContent = SHOP[el.dataset.k] ?? ""; });
+document.querySelectorAll("[data-href]").forEach(a => { a.href = links[a.dataset.href]; });
+if (!SHOP.phone) { $("#phoneCell").innerHTML = `<b>${esc(SHOP.city)}</b><span>${esc(SHOP.note)}</span>`; }
+const img = (el, k) => { const p = SHOP.photos[k]; el.src = p.src; el.alt = p.alt; };
+img($("#heroImg"), "hero"); img($("#sigImg"), "sig"); img($("#menuImg"), "menu");
+$("#sigLabel").textContent = SHOP.sig.label; $("#sigName").textContent = SHOP.sig.name; $("#sigText").textContent = SHOP.sig.text;
+
+const cats = Object.entries(SHOP.menu);
+if (cats.length > 2) $("#groups").classList.add("three");
+$("#groups").innerHTML = cats.map(([cat, items]) => `
+  <div><h3>${esc(cat)}</h3><ul>${items.map(m => `<li><strong>${esc(m.name)}</strong>${m.price ? `<em>$${esc(m.price)}</em>` : ""}${m.desc ? `<span>${esc(m.desc)}</span>` : ""}</li>`).join("")}</ul></div>`).join("");
+
+if (SHOP.feature) {
+  $("#feat").hidden = false; img($("#featImg"), "feature");
+  $("#featTitle").textContent = SHOP.feature.title; $("#featText").textContent = SHOP.feature.text;
+  if (SHOP.feature.button) { const b = $("#featBtn"); b.hidden = false; b.textContent = SHOP.feature.button; b.href = SHOP.order; }
+}
+
+const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const toMin = t => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
+const fmt = t => { let [h, m] = t.split(":").map(Number); const ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12; return h + (m ? ":" + String(m).padStart(2, "0") : "") + " " + ap; };
+const parts = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: SHOP.timeZone, weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).map(p => [p.type, p.value]));
+const today = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(parts.weekday);
+const now = (+parts.hour % 24) * 60 + (+parts.minute);
+$("#hours").innerHTML = SHOP.hours.map((h, i) =>
+  `<tr class="${i === today ? "today" : ""}"><td>${days[i]}${i === today ? " (today)" : ""}</td><td>${h ? fmt(h[0]) + " – " + fmt(h[1]) : "Closed"}</td></tr>`).join("");
+const th = SHOP.hours[today];
+if (th && now >= toMin(th[0]) && now < toMin(th[1])) {
+  $("#openNow").textContent = "Open now"; $("#todayHours").textContent = "Today until " + fmt(th[1]);
+} else {
+  $("#openCell").classList.add("closed");
+  let n = th && now < toMin(th[0]) ? today : (today + 1) % 7, g = 0;
+  while (!SHOP.hours[n] && g++ < 7) n = (n + 1) % 7;
+  $("#openNow").textContent = "Closed now";
+  $("#todayHours").textContent = "Opens " + (n === today ? "today" : days[n]) + " at " + fmt(SHOP.hours[n][0]);
+}
+
+$("#locs").innerHTML = SHOP.locations.map(l => `
+  <div class="place"><h3>${esc(l.name)}</h3><p>${esc(l.addr)}${l.extra ? "<br>" + esc(l.extra) : ""}</p><a class="link" href="${esc(l.dir)}" target="_blank" rel="noopener">Get directions</a></div>`).join("")
+  + (SHOP.phone ? `<div class="place"><h3>Call</h3><p>${esc(SHOP.phone)}</p><a class="link" href="${esc(tel)}">Call the window</a></div>` : "");
+
+$("#soc").innerHTML = Object.entries(SHOP.social).map(([k, u]) => `<a class="link" href="${esc(u)}" target="_blank" rel="noopener">${esc(k)}</a>`).join(" ");
+
+$("#dock").innerHTML = (SHOP.phone ? `<a href="${esc(tel)}">Call</a>` : "")
+  + `<a class="main" href="${esc(links.main)}" target="_blank" rel="noopener">${esc(SHOP.mainLabel)}</a>`
+  + (SHOP.order ? `<a href="${esc(SHOP.directions)}" target="_blank" rel="noopener">Directions</a>` : "");
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bumble & Bean website concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&amp;family=Karla:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   CLASSIC TEMPLATE (sit-down) · follows research/websites/DESIGN_RULES.md
+   All shop details live in SHOP (script at bottom).
+   Colors: see the note above <style>.
+   ============================================================ */
+:root{
+  color-scheme:dark;
+  --bg:#17130d;
+  --bg2:#211b12;
+  --ink:#f3ead6;
+  --muted:#b0a48c;
+  --line:#3a3122;
+  --accent:#e8b23c;
+  --onaccent:#1d1609;
+  --soft:#e2d7bf;
+  --display:"Gloock",Georgia,serif;
+  --text:"Karla",system-ui,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--text);overflow-x:clip;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1;margin:0;letter-spacing:-.015em;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left))}
+.small{font-size:14px;color:var(--muted)}
+.link{text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px;font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;background:var(--accent);color:var(--onaccent);text-decoration:none;font-weight:700;font-size:16px;border-radius:3px}
+@media(hover:hover){.btn:hover{filter:brightness(1.08)}.link:hover{color:var(--accent)}}
+.btn:active{transform:scale(.98)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.note{font-size:12px;color:var(--muted);text-align:center;padding:7px 16px;background:#110e09}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgb(23 19 13/.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:28px;min-height:60px}
+.mark{font-family:var(--display);font-weight:400;font-size:25px;text-decoration:none}
+header nav{margin-left:auto;display:flex;gap:28px;align-items:center;font-size:15px}
+header nav a{text-decoration:none;color:var(--muted)}
+header nav a:hover{color:var(--ink)}
+header nav .btn{min-height:40px;padding:0 18px;font-size:14px;color:var(--onaccent)}
+@media(max-width:760px){header nav{display:none}}
+
+/* hero: full-bleed photo, words on it */
+.hero{position:relative;min-height:min(72vh,720px);display:flex;align-items:flex-end;isolation:isolate}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;z-index:-2}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgb(23 19 13/.1) 10%,rgb(23 19 13/.93) 92%)}
+.hero .wrap{width:100%;padding-bottom:clamp(28px,5vw,56px)}
+.hero .small{color:var(--soft);margin-bottom:14px}
+.hero h1{font-size:clamp(52px,9vw,128px);max-width:11ch}
+@media(prefers-reduced-motion:no-preference){.hero h1,.hero .small{animation:in .9s cubic-bezier(.16,1,.3,1) both}.hero .small{animation-delay:.1s}@keyframes in{from{opacity:0;transform:translateY(14px)}}}
+@media(max-width:760px){.hero{min-height:52vh}}
+
+/* info bar: the first-seconds facts */
+.info{border-bottom:1px solid var(--line)}
+.info .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:0;align-items:stretch}
+.info .cell{padding:22px 24px 22px 0;margin-right:24px;border-right:1px solid var(--line)}
+.info .cell:nth-child(3){border-right:0}
+.info b{display:block;font-size:17px;overflow-wrap:anywhere}
+.info .open b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:9px;vertical-align:2px}
+.info .open.closed b::before{background:transparent;box-shadow:inset 0 0 0 1.5px var(--muted)}
+.info .cell span,.info .cell a{font-size:15px;color:var(--muted)}
+.info .go{display:flex;align-items:center}
+@media(max-width:760px){
+  .info .wrap{grid-template-columns:1fr 1fr;padding-top:6px}
+  .info .cell{padding:14px 0;margin:0;border-right:0;border-bottom:1px solid var(--line)}
+  .info .open{grid-column:1/-1}
+  .info .cell:nth-child(2){padding-right:12px}
+  .info .go{display:none}
+  .info .cell:nth-child(2),.info .cell:nth-child(3){border-bottom:0}
+}
+
+section{padding:clamp(64px,10vw,128px) 0}
+
+/* signature: the one oversized element */
+.sig .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0;align-items:center}
+.sig .words{position:relative;z-index:2}
+.sig .small{margin-bottom:10px}
+.sig h2{font-size:clamp(84px,16vw,232px);line-height:.86;letter-spacing:-.035em;margin-right:-22%}
+.sig p{font-size:19px;max-width:30ch;margin-top:26px;color:var(--soft)}
+.sig figure{margin:0;aspect-ratio:4/5;overflow:hidden}
+.sig figure img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+@media(max-width:760px){.sig .wrap{grid-template-columns:1fr}.sig h2{margin-right:0}.sig figure{order:-1;margin-bottom:28px;aspect-ratio:1/1;width:82%;justify-self:end}}
+
+/* menu */
+.menu{background:var(--bg2)}
+.menu .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(40px,7vw,96px)}
+.menu h2{font-size:clamp(44px,6vw,76px);margin-bottom:40px}
+.menu .groups{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.menu h3{font-size:22px;color:var(--accent);margin-bottom:10px}
+.menu ul{list-style:none;margin:0;padding:0}
+.menu li{padding:14px 0;border-top:1px solid var(--line)}
+.menu li strong{display:block;font-size:18px}
+.menu li span{font-size:15px;color:var(--muted)}
+.menu .after{margin-top:30px}
+.menu figure{margin:0;align-self:stretch;min-height:420px;overflow:hidden}
+.menu figure img{width:100%;height:100%;object-fit:cover}
+@media(max-width:860px){.menu .wrap,.menu .groups{grid-template-columns:1fr}.menu figure{min-height:0;aspect-ratio:4/3}}
+
+/* cakes */
+.cakes{padding:0}
+.cakes .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.cakes figure{margin:0;min-height:520px;overflow:hidden}
+.cakes figure img{width:100%;height:100%;object-fit:cover;object-position:25% 50%}
+.cakes .text{padding:clamp(48px,8vw,112px) clamp(24px,6vw,88px);align-self:center;max-width:620px}
+.cakes h2{font-size:clamp(44px,5.6vw,72px)}
+.cakes p{color:var(--soft);margin:20px 0 30px;font-size:18px}
+@media(max-width:760px){.cakes .split{grid-template-columns:1fr}.cakes figure{min-height:0;aspect-ratio:4/3}.cakes .text{padding:40px 20px 56px}}
+
+/* visit */
+.visit .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(40px,8vw,112px)}
+.visit h2{font-size:clamp(44px,6vw,76px);margin-bottom:28px}
+.hours{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.hours td{padding:12px 0;border-top:1px solid var(--line)}
+.hours td:last-child{text-align:right;color:var(--muted)}
+.hours tr.today td{font-weight:700;color:var(--ink)}
+.place{padding:18px 0;border-top:1px solid var(--line)}
+.place h3{font-size:24px;margin-bottom:6px}
+.place p{color:var(--muted);margin-bottom:10px}
+.owners{margin-top:34px;font-size:18px;color:var(--soft);max-width:34ch}
+@media(max-width:760px){.visit .wrap{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--line);padding:40px 0 30px;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:baseline}
+footer .mark{color:var(--ink)}
+footer .credit{flex-basis:100%;font-size:12px;opacity:.75}
+
+/* phone action bar */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.dock a{flex:1;display:flex;align-items:center;justify-content:center;min-height:52px;text-decoration:none;font-weight:700;font-size:15px;border:1px solid var(--line);border-radius:3px}
+.dock a.main{flex:1.4;background:var(--accent);border-color:var(--accent);color:var(--onaccent)}
+@media(max-width:760px){.dock{display:flex}}
+@media(min-width:761px){body{padding-bottom:0}}
+
+.cakes dl{margin:0 0 8px}
+.cakes dt{font-family:var(--display);font-weight:400;font-size:22px;padding-top:14px;border-top:1px solid var(--line)}
+.cakes dd{margin:4px 0 16px;color:var(--muted);font-size:16px}
+@media(max-width:760px){.info .cell.solo{grid-column:1/-1;border-bottom:0}}
+</style>
+</head>
+<body>
+<div class="note">Concept design for a new website. Sample photos, not the shop's own.</div>
+
+<header>
+  <div class="wrap">
+    <a class="mark" href="#top" data-k="name"></a>
+    <nav><a href="#menu">Menu</a><a href="#from" data-k="fromNav"></a><a href="#visit">Hours &amp; visit</a><a class="btn" id="hdrBtn" target="_blank" rel="noopener"></a></nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" style="padding:0">
+    <img id="heroImg" alt="" style="object-position:50% 48%">
+    <div class="wrap">
+      <p class="small" data-k="kind"></p>
+      <h1 data-k="headline"></h1>
+    </div>
+  </section>
+
+  <div class="info">
+    <div class="wrap">
+      <div class="cell open" id="openCell"><b id="openNow">Checking hours</b><span id="todayHours"></span></div>
+      <div class="cell" id="addrCell"><b data-k="street"></b><a class="link" data-href="directions" target="_blank" rel="noopener">Get directions</a></div>
+      <div class="cell" id="phoneCell"><b data-k="phone"></b><a class="link" data-href="call">Call</a></div>
+      <div class="go"><a class="btn" id="goBtn" target="_blank" rel="noopener"></a></div>
+    </div>
+  </div>
+
+  <section class="sig">
+    <div class="wrap">
+      <div class="words">
+        <p class="small" data-k="sigLabel"></p>
+        <h2 data-k="sigName"></h2>
+        <p data-k="sigText"></p>
+      </div>
+      <figure><img id="sigImg" alt="" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="menu" id="menu">
+    <div class="wrap">
+      <div>
+        <h2 data-k="menuTitle"></h2>
+        <div class="groups" id="groups"></div>
+        <p class="small after" data-k="menuNote"></p>
+      </div>
+      <figure><img id="menuImg" alt="" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="cakes" id="from">
+    <div class="split">
+      <figure><img id="fromImg" alt="" loading="lazy"></figure>
+      <div class="text">
+        <h2 data-k="fromTitle"></h2>
+        <p data-k="fromText"></p>
+        <dl id="fromList"></dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="visit" id="visit">
+    <div class="wrap">
+      <div>
+        <h2>Hours</h2>
+        <table class="hours"><tbody id="hours"></tbody></table>
+        <p class="small" style="margin-top:14px" data-k="hoursNote"></p>
+      </div>
+      <div>
+        <h2>Visit</h2>
+        <div class="place"><h3 data-k="placeName"></h3><p data-k="address"></p><a class="link" data-href="directions" target="_blank" rel="noopener">Get directions</a></div>
+        <p class="owners" data-k="people"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="mark" href="#top" data-k="name"></a>
+    <span data-k="footerLine"></span>
+    <span id="soc"></span>
+    <p class="credit" data-k="photoCredit"></p>
+  </div>
+</footer>
+
+<nav class="dock" aria-label="Quick actions" id="dock"></nav>
+
+<script>
+{
+/* =================================================================
+   SHOP DATA: swap this one object to make the site for another shop
+   ================================================================= */
+const SHOP = {
+  "from": [
+    {
+      "name": "Locally roasted, organic beans",
+      "text": "Every espresso drink starts with organic coffee roasted nearby."
+    },
+    {
+      "name": "Coffee and tea, both done right",
+      "text": "Matcha, iced teas and other non-coffee drinks are on the menu too."
+    },
+    {
+      "name": "Food, too",
+      "text": "Sandwiches, bagels and soups for lunch, pastries for the morning."
+    }
+  ],
+  "name": "Bumble & Bean",
+  "street": "410 SE Jackson St",
+  "address": "410 SE Jackson St, Roseburg, OR 97470",
+  "phone": "",
+  "alt": {
+    "title": "Seasonal menu",
+    "label": "On Instagram",
+    "short": "Instagram",
+    "href": "https://instagram.com/bumbleandbean.coffee"
+  },
+  "timeZone": "America/Los_Angeles",
+  "links": {
+    "directions": "https://www.google.com/maps/dir/?api=1&destination=410+SE+Jackson+St+Roseburg+OR+97470"
+  },
+  "hours": [
+    null,
+    null,
+    [
+      "07:30",
+      "15:00"
+    ],
+    [
+      "07:30",
+      "15:00"
+    ],
+    [
+      "07:30",
+      "15:00"
+    ],
+    [
+      "07:30",
+      "15:00"
+    ],
+    [
+      "08:00",
+      "15:00"
+    ]
+  ],
+  "social": {
+    "Instagram": "https://instagram.com/bumbleandbean.coffee"
+  },
+  "photoCredit": "Sample photos by Yasin Onus, Nathan Dumlao, Erwan NONON and Petr Sevcovic on Unsplash.",
+  "menu": {
+    "Coffee": [
+      {
+        "name": "Coffee flight",
+        "desc": "A few small drinks side by side, so you don't have to pick one."
+      },
+      {
+        "name": "Coconut cream cold brew",
+        "desc": "Cold brew under coconut cold foam."
+      },
+      {
+        "name": "Americano",
+        "desc": ""
+      },
+      {
+        "name": "Decaf espresso",
+        "desc": ""
+      }
+    ],
+    "Not coffee": [
+      {
+        "name": "Blueberry matcha",
+        "desc": "With blueberry cold foam."
+      },
+      {
+        "name": "Iced Moroccan mint tea",
+        "desc": "Ask for it with blackberry."
+      },
+      {
+        "name": "Seasonal menu",
+        "desc": "New flavors as the seasons turn."
+      }
+    ],
+    "To eat": [
+      {
+        "name": "Sandwiches & bagels",
+        "desc": ""
+      },
+      {
+        "name": "Soups",
+        "desc": ""
+      },
+      {
+        "name": "Pastries",
+        "desc": ""
+      }
+    ]
+  },
+  "menuNote": "Prices are on the board in the shop. The seasonal list changes, so check Instagram for what's on now.",
+  "sigLabel": "Can't decide? Don't.",
+  "sigName": "Flights",
+  "sigText": "Order a coffee flight and try a few drinks side by side. A good place to start.",
+  "fromNav": "The shop",
+  "fromTitle": "A small shop on Jackson Street",
+  "hoursNote": "Closed Sunday and Monday.",
+  "placeName": "Downtown Roseburg",
+  "people": "",
+  "footerLine": "Coffee, tea and something to eat in downtown Roseburg, Oregon.",
+  "kind": "Coffee, tea & lunch on SE Jackson Street, Roseburg",
+  "headline": "Come in. Try a flight.",
+  "menuTitle": "What we pour",
+  "fromText": "Bumble & Bean is a quaint little coffee shop in downtown Roseburg.",
+  "photos": {
+    "hero": {
+      "src": "img/latte-art.jpg",
+      "alt": "A barista holding a fresh latte with leaf art"
+    },
+    "signature": {
+      "src": "img/flight.jpg",
+      "alt": "A round tray of eight small coffee drinks, seen from above"
+    },
+    "menu": {
+      "src": "img/bagel-sandwich.jpg",
+      "alt": "A seeded bagel sandwich cut in half on a wooden plate"
+    },
+    "from": {
+      "src": "img/shop.jpg",
+      "alt": "Wooden tables inside a warm, busy coffee shop"
+    }
+  }
+};
+
+/* ---------------- rendering (no shop details below this line) ---------------- */
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const $ = s => document.querySelector(s);
+const tel = SHOP.phone ? "tel:+1" + SHOP.phone.replace(/\D/g, "") : "";
+document.title = SHOP.name + " classic website concept";
+document.querySelectorAll("[data-k]").forEach(el => { el.textContent = SHOP[el.dataset.k] ?? ""; });
+document.querySelectorAll("[data-href]").forEach(a => { const k = a.dataset.href; a.href = k === "call" ? tel : SHOP.links[k]; });
+const main = SHOP.links.order ? { label: "Order ahead", href: SHOP.links.order } : { label: "Get directions", href: SHOP.links.directions };
+for (const b of [$("#hdrBtn"), $("#goBtn")]) { b.textContent = main.label; b.href = main.href; }
+if (!SHOP.phone) {
+  if (SHOP.alt) { const c = $("#phoneCell"); c.innerHTML = `<b>${esc(SHOP.alt.title)}</b><a class="link" href="${esc(SHOP.alt.href)}" target="_blank" rel="noopener">${esc(SHOP.alt.label)}</a>`; }
+  else { $("#phoneCell").remove(); $("#addrCell").classList.add("solo"); }
+}
+const dock = [];
+if (SHOP.phone) dock.push(`<a href="${esc(tel)}">Call</a>`);
+else if (SHOP.alt) dock.push(`<a href="${esc(SHOP.alt.href)}" target="_blank" rel="noopener">${esc(SHOP.alt.short)}</a>`);
+dock.push(`<a class="main" href="${esc(main.href)}" target="_blank" rel="noopener">${main.label}</a>`);
+$("#dock").innerHTML = dock.join("");
+for (const [id, k] of [["#heroImg", "hero"], ["#sigImg", "signature"], ["#menuImg", "menu"], ["#fromImg", "from"]]) { $(id).src = SHOP.photos[k].src; $(id).alt = SHOP.photos[k].alt; }
+
+$("#groups").innerHTML = Object.entries(SHOP.menu).map(([cat, items]) => `
+  <div><h3>${esc(cat)}</h3><ul>${items.map(m => `<li><strong>${esc(m.name)}</strong>${m.desc ? `<span>${esc(m.desc)}</span>` : ""}</li>`).join("")}</ul></div>`).join("");
+$("#fromList").innerHTML = SHOP.from.map(f => `<dt>${esc(f.name)}</dt><dd>${esc(f.text)}</dd>`).join("");
+
+/* hours + live status in the shop's own time zone */
+const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const toMin = t => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
+const fmt = t => { let [h, m] = t.split(":").map(Number); const ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12; return h + (m ? ":" + String(m).padStart(2, "0") : "") + " " + ap; };
+const parts = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: SHOP.timeZone, weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).map(p => [p.type, p.value]));
+const today = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(parts.weekday);
+const now = (+parts.hour) * 60 + (+parts.minute);
+$("#hours").innerHTML = SHOP.hours.map((h, i) =>
+  `<tr class="${i === today ? "today" : ""}"><td>${days[i]}${i === today ? " (today)" : ""}</td><td>${h ? fmt(h[0]) + " – " + fmt(h[1]) : "Closed"}</td></tr>`).join("");
+const th = SHOP.hours[today];
+if (th && now >= toMin(th[0]) && now < toMin(th[1])) {
+  $("#openNow").textContent = "Open now"; $("#todayHours").textContent = "Today " + fmt(th[0]) + " – " + fmt(th[1]);
+} else {
+  $("#openCell").classList.add("closed");
+  let n = th && now < toMin(th[0]) ? today : (today + 1) % 7, g = 0;
+  while (!SHOP.hours[n] && g++ < 7) n = (n + 1) % 7;
+  $("#openNow").textContent = "Closed now";
+  $("#todayHours").textContent = "Opens " + (n === today ? "today" : n === (today + 1) % 7 ? "tomorrow" : days[n]) + " at " + fmt(SHOP.hours[n][0]);
+}
+$("#soc").innerHTML = Object.entries(SHOP.social).filter(([, u]) => u).map(([k, u]) => `<a class="link" href="${esc(u)}" target="_blank" rel="noopener">${esc(k)}</a>`).join(" ");
+}
+</script>
+</body>
+</html>

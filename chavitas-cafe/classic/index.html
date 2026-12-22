@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chavita's Cafe website concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Libre+Franklin:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   CLASSIC CAFE TEMPLATE (Latino & Middle Eastern group), built from the Stu's Brews classic page.
+   Follows research/websites/DESIGN_RULES.md. All shop details live in SHOP (script at bottom).
+   Colors: the shop's own deep color as the ground, its light tone for text, its bright color as the accent.
+   ============================================================ */
+:root{
+  color-scheme:dark;
+  --bg:#1b3a2e; --bg2:#22463a; --ink:#f7eedf; --muted:#b6c7bb; --line:#335a4a;
+  --accent:#f08aaa; --on-accent:#2a1019;
+  --display:"Shrikhand",Georgia,serif; --dw:400;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Libre Franklin",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1;margin:0;letter-spacing:-.01em;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+a{color:inherit}
+img{display:block;max-width:100%}
+figure{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left))}
+.small{font-size:14px;color:var(--muted)}
+.link{text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px;font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;background:var(--accent);color:var(--on-accent);text-decoration:none;font-weight:700;font-size:16px;border-radius:3px}
+@media(hover:hover){.btn:hover{filter:brightness(1.08)}.link:hover{color:var(--accent)}}
+.btn:active{transform:scale(.98)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.note{font-size:12px;color:var(--muted);text-align:center;padding:7px 16px;background:color-mix(in srgb,var(--bg) 80%,#000)}
+
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 95%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:28px;min-height:60px}
+.mark{font-family:var(--display);font-weight:var(--dw);font-size:25px;text-decoration:none;line-height:1}
+header nav{margin-left:auto;display:flex;gap:28px;align-items:center;font-size:15px}
+header nav a:not(.btn){text-decoration:none;color:var(--muted)}
+header nav a:not(.btn):hover{color:var(--ink)}
+header nav .btn{min-height:40px;padding:0 18px;font-size:14px}
+@media(max-width:760px){header nav{display:none}}
+
+.hero{position:relative;min-height:min(72vh,720px);display:flex;align-items:flex-end;isolation:isolate}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;z-index:-2}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 10%,transparent) 25%,color-mix(in srgb,var(--bg) 94%,transparent) 100%)}
+.hero .wrap{width:100%;padding-bottom:clamp(26px,5vw,56px)}
+.hero .small{color:var(--ink);opacity:.85;margin-bottom:12px}
+.hero h1{font-size:clamp(48px,8.4vw,120px);max-width:12ch}
+.hero .lede{font-size:clamp(18px,2vw,23px);margin-top:14px;max-width:30ch}
+@media(prefers-reduced-motion:no-preference){.hero h1,.hero .lede{animation:in .9s cubic-bezier(.16,1,.3,1) both}.hero .lede{animation-delay:.1s}@keyframes in{from{opacity:0;transform:translateY(14px)}}}
+@media(max-width:760px){.hero{min-height:44vh}.hero h1{font-size:clamp(40px,11vw,64px)}.hero .lede{font-size:17px}}
+
+.info{border-bottom:1px solid var(--line)}
+.info .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;align-items:stretch}
+.info .cell{padding:22px 24px 22px 0;margin-right:24px;border-right:1px solid var(--line)}
+.info .cell:nth-child(3){border-right:0}
+.info b{display:block;font-size:17px}
+#openCell b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#7fd19b;margin-right:9px;vertical-align:2px}
+#openCell.closed b::before{background:#e3846f}
+.info .cell span,.info .cell a{font-size:15px;color:var(--muted)}
+.info .go{display:flex;align-items:center}
+@media(max-width:760px){
+  .info .wrap{grid-template-columns:1fr 1fr;padding-top:4px}
+  .info .cell{padding:12px 0;margin:0;border-right:0;border-bottom:1px solid var(--line)}
+  #openCell{grid-column:1/-1}
+  .info .cell:nth-child(2){padding-right:12px}
+  .info .go{display:none}
+  .info .cell:nth-child(2),.info .cell:nth-child(3){border-bottom:0}
+}
+
+section{padding:clamp(64px,10vw,128px) 0}
+
+.sig .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:center}
+.sig .words{position:relative;z-index:2}
+.sig .small{margin-bottom:10px}
+.sig .wrap{gap:clamp(32px,6vw,80px)}
+.sig h2{font-size:clamp(60px,8.6vw,136px);line-height:.9;letter-spacing:-.02em}
+.sig p:last-child{font-size:19px;max-width:32ch;margin-top:26px;color:color-mix(in srgb,var(--ink) 86%,var(--bg))}
+.sig figure{aspect-ratio:4/5;overflow:hidden}
+.sig figure img{width:100%;height:100%;object-fit:cover}
+@media(max-width:760px){.sig .wrap{grid-template-columns:1fr}.sig h2{margin-right:0}.sig figure{order:-1;margin-bottom:28px;aspect-ratio:1/1;width:82%;justify-self:end}}
+
+.menu{background:var(--bg2)}
+.menu .wrap{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(40px,7vw,96px)}
+.menu h2{font-size:clamp(44px,6vw,76px);margin-bottom:40px}
+#groups{columns:2 280px;column-gap:44px}
+.grp{break-inside:avoid;margin-bottom:36px}
+.grp h3{font-size:23px;color:var(--accent);margin-bottom:10px}
+.grp ul{list-style:none;margin:0;padding:0}
+.grp li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:12px 0;border-top:1px solid var(--line)}
+.grp .nm{font-weight:700;font-size:17px}
+.grp .pr{font-variant-numeric:tabular-nums;color:var(--muted)}
+.grp .ds{grid-column:1/-1;font-size:15px;color:var(--muted)}
+.grp li.plain .nm{font-weight:400;color:var(--muted);font-size:15px}
+.grp li.plain .ds{color:var(--ink);font-size:16px}
+.menu .after{margin-top:10px}
+.menu figure{align-self:start;position:sticky;top:90px;aspect-ratio:3/4;overflow:hidden}
+.menu figure img{width:100%;height:100%;object-fit:cover}
+@media(max-width:860px){.menu .wrap{grid-template-columns:1fr}.menu figure{position:static;aspect-ratio:4/3}}
+
+.feature{padding:0}
+.feature .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.feature figure{min-height:520px;overflow:hidden;position:relative}
+.feature figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.feature .text{padding:clamp(48px,8vw,112px) clamp(24px,6vw,88px);align-self:center;max-width:620px}
+.feature h2{font-size:clamp(42px,5.4vw,70px)}
+.feature p{color:color-mix(in srgb,var(--ink) 86%,var(--bg));margin:20px 0 30px;font-size:18px}
+@media(max-width:760px){.feature .split{grid-template-columns:1fr}.feature figure{min-height:0;aspect-ratio:4/3}.feature .text{padding:40px 20px 56px}}
+
+.visit .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(40px,8vw,112px)}
+.visit h2{font-size:clamp(44px,6vw,76px);margin-bottom:28px}
+.hours{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.hours td{padding:12px 0;border-top:1px solid var(--line)}
+.hours td:last-child{text-align:right;color:var(--muted)}
+.hours tr.today td{font-weight:700;color:var(--ink)}
+.place{padding:18px 0;border-top:1px solid var(--line)}
+.place .a{font-family:var(--display);font-weight:var(--dw);font-size:clamp(26px,3vw,34px);line-height:1.15;margin-bottom:12px}
+.place p.small{margin:14px 0 4px}
+@media(max-width:760px){.visit .wrap{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--line);padding:40px 0 30px;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:baseline}
+footer .mark{color:var(--ink)}
+footer .credit{flex-basis:100%;font-size:12px;opacity:.8}
+
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.dock a{flex:1;display:flex;align-items:center;justify-content:center;min-height:52px;text-decoration:none;font-weight:700;font-size:15px;border:1px solid var(--line);border-radius:3px}
+.dock a.main{flex:1.4;background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+@media(max-width:760px){.dock{display:flex}}
+@media(min-width:761px){body{padding-bottom:0}}
+</style>
+</head>
+<body>
+<div class="note">Concept design for a new website. Sample photos, not the shop's own.</div>
+
+<header>
+  <div class="wrap">
+    <a class="mark" href="#top" data-k="mark"></a>
+    <nav><a href="#menu">Menu</a><a href="#visit">Hours &amp; visit</a><a class="btn main-act"></a></nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" style="padding:0">
+    <img id="heroImg" alt="" width="1400" height="1000">
+    <div class="wrap">
+      <p class="small" data-k="kind"></p>
+      <h1 data-k="name"></h1>
+      <p class="lede" id="lede"></p>
+    </div>
+  </section>
+
+  <div class="info">
+    <div class="wrap">
+      <div class="cell" id="openCell"><b id="openNow">Checking hours</b><span id="todayHours"></span></div>
+      <div class="cell"><b data-k="street"></b><a class="link" data-href="directions">Get directions</a></div>
+      <div class="cell" id="contactCell"></div>
+      <div class="go"><a class="btn main-act"></a></div>
+    </div>
+  </div>
+
+  <section class="sig">
+    <div class="wrap">
+      <div class="words">
+        <p class="small" data-k="sigLabel"></p>
+        <h2 data-k="sigName"></h2>
+        <p data-k="sigText"></p>
+      </div>
+      <figure><img id="sigImg" alt="" loading="lazy" width="800" height="1000"></figure>
+    </div>
+  </section>
+
+  <section class="menu" id="menu">
+    <div class="wrap">
+      <div>
+        <h2>The menu</h2>
+        <div id="groups"></div>
+        <p class="small after" data-k="menuNote"></p>
+      </div>
+      <figure><img id="menuImg" alt="" loading="lazy" width="800" height="1000"></figure>
+    </div>
+  </section>
+
+  <section class="feature">
+    <div class="split">
+      <figure><img id="featureImg" alt="" loading="lazy" width="1000" height="800"></figure>
+      <div class="text">
+        <h2 data-k="featureTitle"></h2>
+        <p data-k="featureText"></p>
+        <a class="btn" id="featureAct"></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="visit" id="visit">
+    <div class="wrap">
+      <div>
+        <h2>Hours</h2>
+        <table class="hours"><tbody id="hours"></tbody></table>
+      </div>
+      <div>
+        <h2>Visit</h2>
+        <div class="place">
+          <p class="a" data-k="address"></p>
+          <a class="link" data-href="directions">Get directions</a>
+          <p class="small" data-k="hoursNote"></p>
+          <span id="soc"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="mark" href="#top" data-k="mark"></a>
+    <span data-k="footerLine"></span>
+    <p class="credit" data-k="photoCredit"></p>
+  </div>
+</footer>
+
+<nav class="dock" id="dock" aria-label="Quick actions"></nav>
+
+<script>
+{
+/* =================================================================
+   SHOP DATA: swap this one object to make the site for another shop
+   ================================================================= */
+const SHOP = {
+  "name": "Chavita's Cafe",
+  "mark": "Chavita's Cafe",
+  "kind": "Family-run coffee, aguas frescas and boba on Avenue 17, Madera",
+  "street": "26063 Avenue 17, Ste A",
+  "address": "26063 Avenue 17, Ste A, Madera, CA 93638",
+  "phone": "(831) 277-9265",
+  "timeZone": "America/Los_Angeles",
+  "links": {
+    "directions": "https://www.google.com/maps/dir/?api=1&destination=26063+Avenue+17+Madera+CA+93638"
+  },
+  "mainAction": "directions",
+  "social": {},
+  "socialHandle": "",
+  "hours": [
+    [
+      "09:00",
+      "16:00"
+    ],
+    [
+      "08:00",
+      "18:00"
+    ],
+    [
+      "08:00",
+      "18:00"
+    ],
+    [
+      "08:00",
+      "18:00"
+    ],
+    [
+      "08:00",
+      "18:00"
+    ],
+    [
+      "08:00",
+      "18:00"
+    ],
+    [
+      "08:00",
+      "18:00"
+    ]
+  ],
+  "special": {},
+  "hoursNote": "Plenty of parking out front.",
+  "sigLabel": "The house coffee",
+  "sigName": "Café de olla",
+  "sigText": "Hot, sweet and spiced. Have it with a breakfast sandwich and add jalapeños.",
+  "menu": {
+    "Lattes": [
+      {
+        "name": "Café de olla"
+      },
+      {
+        "name": "Chavita's latte"
+      },
+      {
+        "name": "Horchata latte"
+      },
+      {
+        "name": "Mazapán latte"
+      },
+      {
+        "name": "Brown sugar latte"
+      },
+      {
+        "name": "Honey cinnamon latte"
+      },
+      {
+        "name": "Dirty chai latte"
+      },
+      {
+        "name": "Matcha latte"
+      }
+    ],
+    "Mochas": [
+      {
+        "name": "16 oz $5 · 24 oz $6",
+        "desc": "Mocha, caramel, white chocolate, Nutella, mazapán, lechera, Chocolate Abuelita, peppermint. Hot or iced.",
+        "plain": true
+      }
+    ],
+    "Frappes": [
+      {
+        "name": "16 oz $6 · 24 oz $7",
+        "desc": "Chocolate Abuelita, horchata, mazapán, Oreo, Snickers, Nutella, lechera, caramel, chocolate chip.",
+        "plain": true
+      }
+    ],
+    "Aguas frescas": [
+      {
+        "name": "32 oz $7",
+        "desc": "Horchata, jamaica, tamarindo, melón, limón, pepino, piña, fresa, sandía, mango, kiwi, naranja. Add chia seeds.",
+        "plain": true
+      }
+    ],
+    "Boba": [
+      {
+        "name": "Pick a flavor",
+        "desc": "Taro, mango, strawberry, coconut, lavender, Thai tea, black or green tea, chai, matcha, coffee.",
+        "plain": true
+      }
+    ],
+    "To eat": [
+      {
+        "name": "Tacos de canasta",
+        "desc": "Chicharrón, papas or frijoles. Three tacos.",
+        "price": "$7"
+      },
+      {
+        "name": "Torta",
+        "desc": "Ham, turkey or salami.",
+        "price": "$9"
+      },
+      {
+        "name": "Sandwich",
+        "desc": "Ham, turkey, salami or baloney, on white or wheat.",
+        "price": "$9"
+      },
+      {
+        "name": "Egg sandwich",
+        "desc": "Eggs, ham and cheese. Add jalapeños or avocado.",
+        "price": "$7"
+      },
+      {
+        "name": "Breakfast croissant",
+        "desc": "Eggs, ham and cheese.",
+        "price": "$7"
+      },
+      {
+        "name": "Bagels",
+        "desc": "Egg, ham and cheese, or cream cheese."
+      }
+    ]
+  },
+  "menuNote": "Smoothies ($9), fresh juices, raspados and ice cream too. Prices from our menu board, so check at the counter.",
+  "featureTitle": "A big cup of agua fresca.",
+  "featureText": "Horchata, jamaica, tamarindo, pepino and more, in a 32-ounce cup for $7. Ask for chia seeds on top.",
+  "featureAction": "call",
+  "footerLine": "Coffee, aguas frescas, boba and breakfast in Madera, California.",
+  "photos": {
+    "hero": "aguas.jpg",
+    "sig": "olla.jpg",
+    "menu": "tacos.jpg",
+    "feature": "pinkdrink.jpg"
+  },
+  "alts": {
+    "hero": "Rows of iced fruit drinks",
+    "sig": "Coffee in a painted clay cup",
+    "menu": "Tacos on a board",
+    "feature": "A pink iced drink"
+  },
+  "headline": "Right off the 99, on Avenue 17.",
+  "photoCredit": "Sample photos by Ana Soares, Alvaro Montoro, Amie Watson and Doris Morgan on Unsplash."
+};
+document.getElementById("lede").textContent = SHOP.headline;
+/* ---------------- rendering (no shop details below this line) ---------------- */
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const $ = s => document.querySelector(s);
+const tel = SHOP.phone ? "tel:+1" + SHOP.phone.replace(/\D/g, "") : "";
+const ACT = { order: "Order ahead", directions: "Get directions", call: "Call us" };
+const hrefOf = k => k === "call" ? tel : (SHOP.links[k] || "");
+document.title = SHOP.name + " website concept";
+
+document.querySelectorAll("[data-k]").forEach(el => { el.textContent = SHOP[el.dataset.k] ?? ""; });
+document.querySelectorAll("[data-href]").forEach(a => {
+  const h = hrefOf(a.dataset.href);
+  if (!h) { a.remove(); return; }
+  a.href = h;
+  if (a.dataset.href !== "call") { a.target = "_blank"; a.rel = "noopener"; }
+});
+document.querySelectorAll(".main-act").forEach(a => {
+  a.textContent = ACT[SHOP.mainAction]; a.href = hrefOf(SHOP.mainAction);
+  if (SHOP.mainAction !== "call") { a.target = "_blank"; a.rel = "noopener"; }
+});
+const fa = $("#featureAct");
+if (fa) { const h = hrefOf(SHOP.featureAction); if (h) { fa.textContent = ACT[SHOP.featureAction]; fa.href = h; if (SHOP.featureAction !== "call") { fa.target = "_blank"; fa.rel = "noopener"; } } else fa.remove(); }
+
+for (const [k, id] of [["hero", "heroImg"], ["sig", "sigImg"], ["menu", "menuImg"], ["feature", "featureImg"]]) {
+  const im = document.getElementById(id); if (im) { im.src = "img/" + SHOP.photos[k]; im.alt = SHOP.alts[k]; }
+}
+
+/* contact cell: phone if the shop has one, otherwise its social handle */
+const soc = Object.entries(SHOP.social);
+const cc = $("#contactCell");
+if (cc) cc.innerHTML = SHOP.phone
+  ? `<b>${esc(SHOP.phone)}</b><a class="link" href="${tel}">Call</a>`
+  : soc.length ? `<b>${esc(SHOP.socialHandle)}</b><a class="link" href="${esc(soc[0][1])}" target="_blank" rel="noopener">Follow on ${esc(soc[0][0])}</a>` : "";
+
+/* menu */
+$("#groups").innerHTML = Object.entries(SHOP.menu).map(([cat, items]) => `
+  <div class="grp"><h3>${esc(cat)}</h3><ul>${items.map(m => `<li class="${m.plain ? "plain" : ""}">
+    <span class="nm">${esc(m.name)}</span>${m.price ? `<span class="pr">${esc(m.price)}</span>` : ""}
+    ${m.desc ? `<span class="ds">${esc(m.desc)}</span>` : ""}</li>`).join("")}</ul></div>`).join("");
+
+/* hours + live status, in the shop's own time zone, holiday dates included */
+const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const toMin = t => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
+const fmt = t => { let [h, m] = t.split(":").map(Number); const ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12; return h + (m ? ":" + String(m).padStart(2, "0") : "") + " " + ap; };
+const P = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: SHOP.timeZone, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).map(p => [p.type, p.value]));
+const base = Date.UTC(+P.year, +P.month - 1, +P.day);
+const dayInfo = k => { const t = new Date(base + k * 864e5), iso = t.toISOString().slice(0, 10), wd = t.getUTCDay(); return { wd, h: iso in SHOP.special ? SHOP.special[iso] : SHOP.hours[wd] }; };
+const now = (+P.hour % 24) * 60 + (+P.minute), T = dayInfo(0);
+$("#hours").innerHTML = SHOP.hours.map((h, i) =>
+  `<tr class="${i === T.wd ? "today" : ""}"><td>${days[i]}</td><td>${h ? fmt(h[0]) + " – " + fmt(h[1]) : "Closed"}</td></tr>`).join("");
+const oc = $("#openCell");
+if (T.h && now >= toMin(T.h[0]) && now < toMin(T.h[1])) {
+  $("#openNow").textContent = "Open now"; $("#todayHours").textContent = "Today until " + fmt(T.h[1]);
+} else {
+  oc.classList.add("closed");
+  let k = T.h && now < toMin(T.h[0]) ? 0 : 1, n = dayInfo(k);
+  while (!n.h && k < 9) n = dayInfo(++k);
+  $("#openNow").textContent = "Closed now";
+  $("#todayHours").textContent = n.h ? "Opens " + (k === 0 ? "today" : k === 1 ? "tomorrow" : days[n.wd]) + " at " + fmt(n.h[0]) : "";
+}
+
+$("#soc").innerHTML = soc.map(([k, u]) => `<a class="link" href="${esc(u)}" target="_blank" rel="noopener">${esc(k)}</a>`).join(" ");
+
+/* phone action bar: call (if there's a phone), the main action, then directions or social */
+const dockItems = [];
+if (SHOP.phone) dockItems.push(["Call", tel, ""]);
+dockItems.push([ACT[SHOP.mainAction].replace("Get directions", "Directions"), hrefOf(SHOP.mainAction), "main"]);
+if (SHOP.mainAction !== "directions") dockItems.push(["Directions", SHOP.links.directions, ""]);
+else if (!SHOP.phone && soc.length) dockItems.unshift([soc[0][0], soc[0][1], ""]);
+$("#dock").innerHTML = dockItems.map(([l, h, c]) => `<a class="${c}" href="${esc(h)}"${h.startsWith("tel:") ? "" : ' target="_blank" rel="noopener"'}>${esc(l)}</a>`).join("");
+
+}
+</script>
+</body>
+</html>
