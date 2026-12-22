@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cinder Ridge Builders | Sample contractor website</title>
+<meta name="description" content="Sample website for a made-up general contractor in the Rogue Valley. Built by Open Sign Studios.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F1ECE3;
+  --slate:#22282B;
+  --on-slate:#F4F0E8;
+  --ink:#22282B;
+  --muted:#5E6366;
+  --line:#CFC7BA;
+  --accent:#D9581E;
+  --on-accent:#FFF8F1;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%;background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+@media(min-width:821px){body{padding-bottom:0}}
+h1,h2,h3{font-family:"Bricolage Grotesque",Georgia,serif;font-weight:800;line-height:.95;margin:0;letter-spacing:-.02em;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left))}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;font:700 16px/1 "Instrument Sans",sans-serif;text-decoration:none;border-radius:2px;background:var(--accent);color:var(--on-accent);border:0;cursor:pointer}
+.btn.line{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+@media(hover:hover){.btn:hover{filter:brightness(1.08)}}
+a:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.note{background:var(--slate);color:var(--on-slate);font-size:12px;text-align:center;padding:7px 14px;opacity:.96}
+
+header{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 21px/1 "Bricolage Grotesque",serif;letter-spacing:-.02em;white-space:nowrap}
+.logo svg{flex:none}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;white-space:nowrap;color:var(--muted)}
+.status b{width:9px;height:9px;border-radius:50%;background:#3E9B5F}
+.status.closed b{background:var(--accent)}
+header nav{margin-left:auto;display:flex;gap:26px;align-items:center;font-weight:600;font-size:15px}
+header nav a:not(.btn){text-decoration:none}
+header nav .btn{min-height:42px;padding:0 18px;font-size:15px}
+@media(max-width:900px){header nav a:not(.btn){display:none}}
+@media(max-width:560px){header nav,header .status{display:none}}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);min-height:min(86vh,780px)}
+.hero .copy{padding:clamp(36px,6vw,84px) clamp(20px,4vw,60px) clamp(36px,5vw,64px) max(20px,calc((100vw - 1240px)/2 + 20px));display:flex;flex-direction:column;justify-content:center;gap:22px}
+.kicker{font-size:15px;font-weight:600;color:var(--muted)}
+.hero h1{font-size:clamp(46px,6.6vw,96px)}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .lede{font-size:19px;max-width:30em}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:16px;padding-top:6px;border-top:1px solid var(--line);max-width:30em}
+.facts dt{font-weight:700}
+.facts dd{margin:0}
+.facts a{text-decoration-color:var(--accent);text-underline-offset:3px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero figure{margin:0;position:relative;background:var(--slate)}
+.hero figure img{width:100%;height:100%;object-fit:cover;object-position:35% 40%}
+@media(max-width:820px){
+  .hero{grid-template-columns:1fr;min-height:0}
+  .hero figure{order:-1;height:34vh;min-height:220px}
+  .hero .copy{padding:26px 20px 34px;gap:16px}
+  .hero .lede{font-size:17px}
+  .hero .cta{display:none}
+}
+.credit{position:absolute;right:10px;bottom:8px;font-size:11px;color:#fff;background:rgb(0 0 0/.45);padding:2px 7px}
+
+.band{background:var(--slate);color:var(--on-slate);padding:clamp(56px,8vw,110px) 0}
+.intro{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:end}
+.intro h2{font-size:clamp(36px,4.6vw,64px)}
+.intro p{font-size:18px;opacity:.9;max-width:34em}
+@media(max-width:820px){.intro{grid-template-columns:1fr}}
+
+.feature{padding:clamp(56px,8vw,104px) 0 0}
+.feature .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:22px}
+.feature h2{font-size:clamp(40px,6vw,84px)}
+.feature .head p{max-width:26em;font-size:17px;color:var(--muted)}
+.feature figure{margin:0;position:relative}
+.feature figure img{width:100%;height:clamp(300px,62vw,760px);object-fit:cover}
+.feature ul{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 28px;font-weight:600;font-size:15px}
+.feature ul li::before{content:"";display:inline-block;width:8px;height:8px;background:var(--accent);margin-right:9px;vertical-align:1px}
+
+.services{padding:clamp(64px,9vw,120px) 0}
+.services .grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px)}
+.services h2{font-size:clamp(36px,4.4vw,60px)}
+.services .side p{margin-top:16px;color:var(--muted)}
+.list{border-top:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.row h3{font-size:24px;letter-spacing:-.01em}
+.row p{color:var(--muted);font-size:16px}
+@media(max-width:820px){.services .grid{grid-template-columns:1fr}}
+@media(max-width:520px){.row{grid-template-columns:1fr;gap:6px}}
+
+.square{position:relative;background:var(--slate);color:var(--on-slate);overflow:hidden}
+.square img{width:100%;height:clamp(420px,70vw,880px);object-fit:cover;opacity:.92}
+.square .over{position:absolute;inset:auto 0 0 0;padding:clamp(24px,5vw,64px) 0;background:linear-gradient(to top,rgb(20 24 26/.88),rgb(20 24 26/0))}
+.square h2{font-size:clamp(52px,11vw,170px);line-height:.85;letter-spacing:-.04em}
+.square p{margin-top:14px;font-size:18px;max-width:30em}
+
+.process{padding:clamp(64px,9vw,120px) 0}
+.process h2{font-size:clamp(36px,4.4vw,60px);margin-bottom:28px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink)}
+.steps div{padding:20px 22px 8px 0;border-right:1px solid var(--line);margin-right:22px}
+.steps div:last-child{border-right:0}
+.steps h3{font-size:24px;margin-bottom:8px}
+.steps p{color:var(--muted);font-size:16px}
+@media(max-width:820px){.steps{grid-template-columns:1fr 1fr}.steps div:nth-child(2){border-right:0}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}.steps div{border-right:0;margin-right:0;border-bottom:1px solid var(--line);padding:16px 0}}
+
+.area{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.area figure{margin:0;position:relative}
+.area figure img{width:100%;height:100%;min-height:320px;object-fit:cover}
+.area .copy{background:var(--slate);color:var(--on-slate);padding:clamp(40px,6vw,84px) clamp(20px,5vw,72px)}
+.area h2{font-size:clamp(34px,4vw,56px);margin-bottom:18px}
+.towns{display:flex;flex-wrap:wrap;gap:6px 18px;font:700 20px/1.4 "Bricolage Grotesque",serif;margin:18px 0 22px}
+.hours{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;font-size:16px;opacity:.92}
+@media(max-width:820px){.area{grid-template-columns:1fr}.area figure img{height:300px;min-height:0}}
+
+.quote{padding:clamp(64px,9vw,120px) 0}
+.quote .grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px)}
+.quote h2{font-size:clamp(38px,5vw,72px)}
+.quote .side p{margin-top:16px;font-size:18px}
+.quote .side .big{display:block;margin-top:22px;font:800 clamp(30px,3.4vw,44px)/1 "Bricolage Grotesque",serif;color:var(--accent);text-decoration:none}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:grid;gap:6px;font-size:14px;font-weight:700}
+label.full{grid-column:1/-1}
+input,select,textarea{font:16px/1.4 "Instrument Sans",sans-serif;color:var(--ink);background:#FAF7F1;border:1px solid var(--line);border-radius:2px;padding:13px 12px;width:100%}
+textarea{min-height:120px;resize:vertical}
+form .btn{grid-column:1/-1;justify-self:start}
+.sent{grid-column:1/-1;font-weight:600}
+@media(max-width:820px){.quote .grid{grid-template-columns:1fr}}
+@media(max-width:520px){form{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--line);padding:34px 0 40px;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1.4fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line)}
+.dock .btn{min-height:50px}
+.dock .btn.line{color:var(--ink)}
+@media(min-width:821px){.dock{display:none}}
+
+@media(prefers-reduced-motion:no-preference){.hero .copy>*{animation:up .6s ease-out both}.hero .copy>*:nth-child(2){animation-delay:.06s}.hero .copy>*:nth-child(3){animation-delay:.12s}@keyframes up{from{opacity:0;transform:translateY(10px)}}}
+</style>
+</head>
+<body>
+<div class="note">Sample site by Open Sign Studios. The business is made up and the photos are free stock samples.</div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Cinder Ridge Builders home">
+      <svg width="30" height="24" viewBox="0 0 30 24" aria-hidden="true"><path d="M1 23 L11 6 L16 14 L21 8 L29 23 Z" fill="none" stroke="#22282B" stroke-width="2.4" stroke-linejoin="miter"/><path d="M11 6 L14 11" stroke="#D9581E" stroke-width="2.4"/></svg>
+      <span data-f="name"></span>
+    </a>
+    <span class="status" id="status"><b></b><span></span></span>
+    <nav>
+      <a href="#work">Our work</a>
+      <a href="#services">Services</a>
+      <a href="#process">How it goes</a>
+      <a href="#area">Service area</a>
+      <a class="btn" href="#quote">Free estimate</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="copy">
+    <p class="kicker" data-f="tag"></p>
+    <h1>Built like we&rsquo;ll be <em>living next door.</em></h1>
+    <p class="lede">New homes, additions, kitchens and decks across the Rogue Valley. One crew from the first walkthrough to the final punch list, and a written bid before anything gets cut.</p>
+    <dl class="facts">
+      <dt>Call</dt><dd><a data-f="phone" data-href="tel"></a></dd>
+      <dt>Office</dt><dd id="today"></dd>
+      <dt>Area</dt><dd>Grants Pass to Ashland</dd>
+    </dl>
+    <div class="cta"><a class="btn" href="#quote">Get a free estimate</a><a class="btn line" data-href="tel">Call the office</a></div>
+  </div>
+  <figure><img src="img/hero.jpg" alt="Carpenter standing on wall framing against a blue sky (sample photo)" fetchpriority="high"><span class="credit">Sample photo: Josh Olalde / Unsplash</span></figure>
+</section>
+
+<section class="band">
+  <div class="wrap intro">
+    <h2>Small enough that the owner is on your site every week.</h2>
+    <p>We take on a handful of jobs at a time so nobody gets parked for a month. You get one phone number, a schedule you can read, and a clean site at the end of every day.</p>
+  </div>
+</section>
+
+<section class="feature" id="work">
+  <div class="wrap">
+    <div class="head"><h2>Custom homes</h2><p>Ground-up builds on your lot, from the foundation pour to the porch rail. We work from your plans or bring in a designer we trust.</p></div>
+  </div>
+  <figure><img src="img/custom-home.jpg" alt="White farmhouse with dormers and a wide front porch on a green lawn (sample photo)"><span class="credit">Sample photo: Roger Starnes Sr / Unsplash</span></figure>
+  <div class="wrap"><ul><li>Foundations and framing</li><li>Roofing and siding</li><li>Finish carpentry</li></ul></div>
+</section>
+
+<section class="feature">
+  <div class="wrap">
+    <div class="head"><h2>Kitchen remodels</h2><p>Cabinets, counters, tile and lighting, with walls moved when the layout needs it. We keep one room usable while we work.</p></div>
+  </div>
+  <figure><img src="img/kitchen.jpg" alt="Remodeled kitchen with island, farmhouse sink and a window onto autumn trees (sample photo)"><span class="credit">Sample photo: Clay Banks / Unsplash</span></figure>
+  <div class="wrap"><ul><li>Layout changes</li><li>Cabinets and counters</li><li>Tile and lighting</li></ul></div>
+</section>
+
+<section class="feature">
+  <div class="wrap">
+    <div class="head"><h2>Decks and outdoor living</h2><p>Decks, covered patios and stairs built for wet winters and hot Rogue Valley summers. Hardware and flashing done right the first time.</p></div>
+  </div>
+  <figure><img src="img/deck.jpg" alt="House with a large wood deck and stone patio among trees (sample photo)"><span class="credit">Sample photo: Eli Chamoun / Unsplash</span></figure>
+  <div class="wrap"><ul><li>Wood and composite decks</li><li>Covered patios</li><li>Railings and stairs</li></ul></div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap grid">
+    <div class="side">
+      <h2>What we build</h2>
+      <p>If it needs a permit and a straight line, we probably do it. Not sure? Call and ask.</p>
+    </div>
+    <div class="list">
+      <div class="row"><h3>New homes</h3><p>Full builds on your lot, start to finish.</p></div>
+      <div class="row"><h3>Additions</h3><p>Bedrooms, second stories and in-law units tied in clean.</p></div>
+      <div class="row"><h3>Kitchens and baths</h3><p>Gut remodels or a fresh layout in the space you have.</p></div>
+      <div class="row"><h3>Decks and patios</h3><p>Built to handle rain, sun and a full summer of use.</p></div>
+      <div class="row"><h3>Shops and garages</h3><p>Detached shops, carports and garage conversions.</p></div>
+      <div class="row"><h3>Concrete and flatwork</h3><p>Foundations, slabs, driveways and walkways.</p></div>
+      <div class="row"><h3>Repairs</h3><p>Rot, storm damage and the jobs bigger crews pass on.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="square">
+  <img src="img/aerial.jpg" alt="Overhead view of a house frame with roof trusses going up (sample photo)">
+  <div class="over"><div class="wrap"><h2>Square,<br>plumb,<br>on budget.</h2><p>Every wall gets checked before the next one goes up. It costs us an hour and saves you a crooked doorway for thirty years.</p></div></div>
+  <span class="credit">Sample photo: Avel Chuklanov / Unsplash</span>
+</section>
+
+<section class="process" id="process">
+  <div class="wrap">
+    <h2>How a job goes</h2>
+    <div class="steps">
+      <div><h3>Walkthrough</h3><p>We come out, look at the space and listen to what you want. No charge.</p></div>
+      <div><h3>Written bid</h3><p>Line by line, so you can see where the money goes before you sign.</p></div>
+      <div><h3>Build</h3><p>One lead on site, a weekly update, and a site cleaned up every evening.</p></div>
+      <div><h3>Final walk</h3><p>We go room by room together and fix anything on the list before we call it done.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="area" id="area">
+  <figure><img src="img/shop.jpg" alt="Carpenter cutting trim on a miter saw inside a house (sample photo)"><span class="credit">Sample photo: Annie Gray / Unsplash</span></figure>
+  <div class="copy">
+    <h2>Where we work</h2>
+    <p>Most of our jobs are within an hour of home base.</p>
+    <div class="towns"><span>Grants Pass</span><span>Medford</span><span>Ashland</span><span>Central Point</span><span>Rogue River</span><span>Jacksonville</span><span>Cave Junction</span></div>
+    <div class="hours" id="hours"></div>
+  </div>
+</section>
+
+<section class="quote" id="quote">
+  <div class="wrap grid">
+    <div class="side">
+      <h2>Tell us about the job.</h2>
+      <p>Send a few lines and we&rsquo;ll call back within one business day to set up a walkthrough. Rather talk now?</p>
+      <a class="big" data-f="phone" data-href="tel"></a>
+    </div>
+    <form id="qf">
+      <label>Name<input name="name" autocomplete="name"></label>
+      <label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
+      <label>Town<input name="town"></label>
+      <label>Type of job<select name="job"><option>New home</option><option>Addition</option><option>Kitchen or bath</option><option>Deck or patio</option><option>Shop or garage</option><option>Concrete</option><option>Repair</option><option>Something else</option></select></label>
+      <label class="full">What are you thinking?<textarea name="msg"></textarea></label>
+      <button class="btn" type="submit">Send my request</button>
+      <p class="sent" id="sent" hidden>Thanks. This is a sample site, so nothing was sent.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><span data-f="name"></span> &middot; <span data-f="tag"></span> &middot; Licensed, bonded and insured</span>
+    <span>Sample site by Open Sign Studios. Made-up business. Photos from Unsplash: Josh Olalde, Roger Starnes Sr, Clay Banks, Eli Chamoun, Avel Chuklanov, Annie Gray.</span>
+  </div>
+</footer>
+
+<div class="dock"><a class="btn line" data-href="tel">Call</a><a class="btn" href="#quote">Free estimate</a></div>
+
+<script>
+const SHOP={
+  name:"Cinder Ridge Builders",
+  tag:"General contractor, Rogue Valley",
+  phone:"(541) 555-0148",
+  tel:"+15415550148",
+  hours:[null,[7,17],[7,17],[7,17],[7,17],[7,15],null] /* Sun..Sat, 24h */
+};
+document.querySelectorAll('[data-f]').forEach(e=>e.textContent=SHOP[e.dataset.f]);
+document.querySelectorAll('[data-href=tel]').forEach(e=>e.href='tel:'+SHOP.tel);
+const days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const fmt=h=>{const ap=h<12?'am':'pm';return ((h+11)%12+1)+' '+ap};
+const now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Los_Angeles'}));
+const t=SHOP.hours[now.getDay()],hr=now.getHours()+now.getMinutes()/60;
+const open=t&&hr>=t[0]&&hr<t[1];
+const st=document.getElementById('status');st.classList.toggle('closed',!open);
+st.querySelector('span').textContent=open?'Office open now':'Office closed';
+document.getElementById('today').textContent=t?(open?'Open today until '+fmt(t[1]):'Today '+fmt(t[0])+' to '+fmt(t[1])):'Closed today, leave a message';
+document.getElementById('hours').innerHTML=[1,2,3,4,5,6,0].map(d=>`<span>${days[d]}</span><span>${SHOP.hours[d]?fmt(SHOP.hours[d][0])+' to '+fmt(SHOP.hours[d][1]):'Closed'}</span>`).join('');
+document.getElementById('qf').addEventListener('submit',e=>{e.preventDefault();document.getElementById('sent').hidden=false});
+</script>
+</body>
+</html>
