@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copper Creek Coffee · Drive-through coffee in Grants Pass, Oregon</title>
+<meta name="description" content="Copper Creek Coffee is a drive-through coffee stand on NE F St in Grants Pass, Oregon. Lattes, cold brew, energy drinks, smoothies and breakfast burritos. Open from 5 AM.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Figtree:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal-900: oklch(0.27 0.045 200);
+  --teal-800: oklch(0.33 0.055 198);
+  --teal-700: oklch(0.40 0.065 196);
+  --copper:   oklch(0.64 0.135 52);
+  --copper-hi:oklch(0.72 0.13 58);
+  --copper-dk:oklch(0.50 0.12 45);
+  --paper:    oklch(0.965 0.012 75);
+  --paper-2:  oklch(0.93 0.02 70);
+  --ink:      oklch(0.24 0.03 210);
+  --ink-soft: oklch(0.42 0.025 210);
+  --on-teal:  oklch(0.95 0.015 80);
+  --on-teal-soft: oklch(0.82 0.03 190);
+  --r: 10px;
+  --shadow: 0 1px 2px oklch(0.2 0.04 200 / .18), 0 12px 32px -8px oklch(0.2 0.04 200 / .35);
+  --ease: cubic-bezier(0.23,1,0.32,1);
+  --wrap: 1240px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:"Figtree",ui-sans-serif,sans-serif;font-size:18px;line-height:1.5;color:var(--ink);background:var(--paper);overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-0.01em;text-wrap:balance}
+p{text-wrap:pretty}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
+@media (min-width:768px){.wrap{padding:0 40px}}
+.num{font-variant-numeric:tabular-nums}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font-weight:700;font-size:18px;text-decoration:none;transition:transform .14s var(--ease),background-color .16s var(--ease);-webkit-tap-highlight-color:transparent}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible{outline:3px solid var(--copper-hi);outline-offset:3px}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-primary{background:var(--copper);color:var(--teal-900)}
+.btn-ghost{color:var(--on-teal);box-shadow:inset 0 0 0 2px oklch(0.95 0.015 80 / .45)}
+@media (hover:hover) and (pointer:fine){
+  .btn-primary:hover{background:var(--copper-hi)}
+  .btn-ghost:hover{box-shadow:inset 0 0 0 2px var(--on-teal)}
+}
+
+/* header */
+.top{background:var(--teal-900);color:var(--on-teal)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{width:36px;height:36px;flex:none}
+.logo b{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;font-size:20px;line-height:1}
+.logo small{display:block;font-size:13px;color:var(--on-teal-soft);letter-spacing:.06em;margin-top:3px}
+.top-call{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--teal-700);text-decoration:none;font-weight:700;font-size:16px}
+.top-call svg{width:18px;height:18px}
+.top-call .long{display:none}
+@media (min-width:640px){.top-call .long{display:inline}.top-call .short{display:none}}
+.top nav{display:none}
+@media (min-width:960px){
+  .top nav{display:flex;gap:32px;margin-left:auto;margin-right:24px}
+  .top nav a{text-decoration:none;font-weight:700;font-size:16px;color:var(--on-teal-soft)}
+  .top nav a:hover{color:var(--on-teal)}
+}
+
+/* hero */
+.hero{background:var(--teal-900);color:var(--on-teal);padding:24px 0 64px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.08;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;position:relative;z-index:1}
+.hero h1{font-size:clamp(2.6rem,7.4vw,5.4rem);line-height:.98;letter-spacing:-0.02em;margin-top:24px}
+.hero h1 span{color:var(--copper-hi)}
+.hero .lede{font-size:clamp(1.1rem,1.6vw,1.3rem);color:var(--on-teal-soft);max-width:34ch;margin-top:20px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.cta-row .btn{flex:1 1 200px}
+@media (min-width:640px){.cta-row .btn{flex:0 0 auto}}
+
+/* hours sign */
+.sign{margin-top:40px;background:var(--copper);color:var(--teal-900);border-radius:var(--r);padding:20px 20px 16px;box-shadow:var(--shadow),inset 0 1px 0 oklch(1 0 0 / .25);position:relative;max-width:520px}
+.sign-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sign-head h2{font-size:clamp(1.7rem,4.6vw,2.6rem);line-height:1}
+.sign-status{font-weight:700;font-size:15px;background:var(--teal-900);color:var(--on-teal);padding:6px 12px;border-radius:999px}
+.today{font-family:"Alfa Slab One",Georgia,serif;font-size:clamp(1.75rem,7.6vw,2.7rem);line-height:1.05;margin-top:12px;letter-spacing:-0.01em}
+.today-label{font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase;margin-top:4px;opacity:.8}
+.week{list-style:none;margin-top:16px;border-top:2px solid oklch(0.27 0.045 200 / .25);padding-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;font-size:16px}
+.week li{display:flex;justify-content:space-between;gap:8px}
+.week li.is-today{font-weight:700}
+.week b{font-weight:700}
+
+.hero-photo{position:relative}
+.hero-photo .arch{border-radius:999px 999px var(--r) var(--r);overflow:hidden;aspect-ratio:3/4;box-shadow:var(--shadow);background:var(--teal-800)}
+.hero-photo img{width:100%;height:100%;object-fit:cover}
+.hero-tag{position:absolute;left:-8px;bottom:28px;background:var(--paper);color:var(--ink);padding:12px 16px;border-radius:var(--r);box-shadow:var(--shadow);max-width:240px;font-size:15px;line-height:1.35}
+.hero-tag b{display:block;font-family:"Alfa Slab One",Georgia,serif;font-weight:400;font-size:18px;color:var(--copper-dk)}
+
+@media (min-width:960px){
+  .hero{padding:40px 0 96px}
+  .hero-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:start;gap:64px}
+  .hero-photo{margin-top:32px}
+  .hero-tag{left:-40px}
+}
+
+/* sections */
+section{padding:64px 0}
+@media (min-width:960px){section{padding:112px 0}}
+.kicker{font-weight:700;font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--copper-dk)}
+.sec-title{font-size:clamp(2.2rem,5vw,3.6rem);margin-top:8px}
+
+/* featured */
+.feature{background:var(--paper-2)}
+.feature-grid{display:grid;gap:32px;align-items:center}
+.feature-photo{border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);aspect-ratio:4/5;max-height:640px}
+.feature-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.feature h2{font-size:clamp(2.6rem,6.5vw,5rem);color:var(--teal-800);margin-top:8px}
+.feature p.desc{font-size:20px;color:var(--ink-soft);max-width:40ch;margin-top:16px}
+.feature-meta{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:28px;align-items:baseline}
+.price-big{font-family:"Alfa Slab One",Georgia,serif;font-size:3rem;line-height:1;color:var(--copper-dk)}
+.feature-meta small{font-size:16px;color:var(--ink-soft)}
+.recipe{list-style:none;margin-top:28px;display:grid;gap:10px;max-width:420px}
+.recipe li{display:flex;gap:12px;align-items:baseline;font-size:17px}
+.recipe li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--copper);flex:none;transform:translateY(-1px)}
+@media (min-width:860px){
+  .feature-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:80px}
+}
+
+/* menu */
+.menu-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px}
+.menu-head p{color:var(--ink-soft);max-width:40ch}
+.jump{display:flex;gap:8px;overflow-x:auto;margin:32px -20px 0;padding:0 20px 4px;scrollbar-width:none}
+.jump::-webkit-scrollbar{display:none}
+.jump a{flex:none;min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:999px;background:var(--paper-2);text-decoration:none;font-weight:700;font-size:16px;color:var(--teal-800)}
+.jump a:focus-visible{outline:3px solid var(--copper);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){.jump a:hover{background:var(--teal-800);color:var(--on-teal)}}
+@media (min-width:768px){.jump{margin:32px 0 0;padding:0}}
+
+.cat{display:grid;gap:24px;padding:48px 0;border-bottom:2px solid var(--paper-2);scroll-margin-top:16px}
+.cat:last-of-type{border-bottom:0}
+.cat-side h3{font-size:clamp(1.8rem,3.6vw,2.5rem);color:var(--teal-800)}
+.cat-side p{color:var(--ink-soft);margin-top:8px;font-size:17px;max-width:34ch}
+.cat-photo{margin-top:20px;border-radius:var(--r);overflow:hidden;aspect-ratio:3/2;box-shadow:var(--shadow);max-width:420px}
+.cat-photo img{width:100%;height:100%;object-fit:cover}
+.sizes{display:grid;grid-template-columns:1fr repeat(3,52px);gap:8px;font-size:14px;font-weight:700;color:var(--ink-soft);letter-spacing:.04em;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.sizes span{text-align:right}
+.items{list-style:none}
+.items li{display:grid;grid-template-columns:1fr repeat(3,52px);gap:4px 8px;padding:14px 0;border-bottom:1px solid oklch(0.24 0.03 210 / .12);align-items:baseline}
+.items li.one{grid-template-columns:1fr auto}
+.items .name{font-weight:700;font-size:18px}
+.items .note{grid-column:1/2;font-size:15px;color:var(--ink-soft);line-height:1.4}
+.items .p{text-align:right;font-variant-numeric:tabular-nums;font-size:17px}
+.items li.one .p{font-weight:700}
+.extras{margin-top:16px;font-size:15px;color:var(--ink-soft)}
+@media (min-width:860px){
+  .cat{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px}
+  .sizes,.items li{grid-template-columns:1fr repeat(3,64px)}
+}
+
+/* about */
+.about{background:var(--teal-900);color:var(--on-teal)}
+.about .kicker{color:var(--copper-hi)}
+.about-grid{display:grid;gap:40px}
+.about p{color:var(--on-teal-soft);margin-top:20px;max-width:52ch}
+.about p.big{font-size:clamp(1.2rem,2vw,1.45rem);color:var(--on-teal);line-height:1.45}
+.photo-pair{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;align-items:end}
+.photo-pair figure{border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+.photo-pair figure:first-child{aspect-ratio:4/3}
+.photo-pair figure:last-child{aspect-ratio:3/4;transform:translateY(24px)}
+.photo-pair img{width:100%;height:100%;object-fit:cover}
+.photo-pair figure:first-child img{object-position:62% 50%}
+.facts{list-style:none;margin-top:32px;display:grid;gap:16px}
+.facts li{display:flex;gap:14px;align-items:flex-start;color:var(--on-teal)}
+.facts svg{width:24px;height:24px;flex:none;color:var(--copper-hi);margin-top:2px}
+@media (min-width:960px){.about-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:80px;align-items:center}}
+
+/* visit */
+.visit-card{background:var(--copper);color:var(--teal-900);border-radius:var(--r);padding:32px 24px;display:grid;gap:32px;box-shadow:var(--shadow)}
+.visit-card h2{font-size:clamp(2.2rem,5.6vw,4rem)}
+.visit-card .addr{font-size:20px;margin-top:12px;font-weight:700}
+.visit-card .hint{margin-top:8px;max-width:40ch}
+.visit-card .btn-primary{background:var(--teal-900);color:var(--on-teal)}
+.visit-card .btn-ghost{color:var(--teal-900);box-shadow:inset 0 0 0 2px oklch(0.27 0.045 200 / .5)}
+@media (hover:hover) and (pointer:fine){
+  .visit-card .btn-primary:hover{background:var(--teal-700)}
+  .visit-card .btn-ghost:hover{box-shadow:inset 0 0 0 2px var(--teal-900)}
+}
+.visit-card .week{border-top-color:oklch(0.27 0.045 200 / .3);font-size:18px;grid-template-columns:1fr;max-width:360px}
+@media (min-width:860px){.visit-card{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);padding:56px;gap:64px;align-items:center}}
+
+/* footer */
+footer{background:var(--teal-900);color:var(--on-teal-soft);padding:40px 0 calc(40px + env(safe-area-inset-bottom));font-size:15px}
+footer .wrap{display:grid;gap:16px}
+footer .sample{color:var(--on-teal);font-weight:700}
+footer .credits{font-size:13px;line-height:1.6;opacity:.85}
+@media (min-width:860px){footer .wrap{grid-template-columns:1fr 1.4fr;gap:48px}}
+
+/* sticky call bar on phones */
+.dock{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px;z-index:20;transform:translateY(140%);transition:transform .3s var(--ease)}
+.dock.show{transform:none}
+.dock .btn{flex:1;min-height:52px;box-shadow:var(--shadow)}
+.dock .btn-ghost{background:var(--teal-900)}
+@media (min-width:860px){.dock{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Copper Creek Coffee home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="oklch(0.64 0.135 52)"/><path d="M8 24c4-3 8 3 12 0s8 3 12 0" fill="none" stroke="oklch(0.27 0.045 200)" stroke-width="2.6" stroke-linecap="round"/><path d="M8 18c4-3 8 3 12 0s8 3 12 0" fill="none" stroke="oklch(0.27 0.045 200)" stroke-width="2.6" stroke-linecap="round" opacity=".55"/></svg>
+      <span><b>Copper Creek</b><small>COFFEE · GRANTS PASS</small></span>
+    </a>
+    <nav aria-label="Sections"><a href="#menu">Menu</a><a href="#about">About</a><a href="#visit">Find us</a></nav>
+    <a class="top-call" href="tel:+15415550167">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+      <span class="long num">(541) 555-0167</span><span class="short">Call</span>
+    </a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap hero-grid">
+    <div>
+      <h1 id="h1">Good coffee.<br>No parking <span>required.</span></h1>
+      <p class="lede">A little drive-through stand on NE F Street. Pull up, roll down the window, and we’ll have you back on the road in a few minutes.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&amp;query=Grants+Pass%2C+OR" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg>
+          Get directions
+        </a>
+        <a class="btn btn-ghost" href="#menu">See the menu</a>
+      </div>
+
+      <div class="sign" aria-labelledby="hours-h">
+        <div class="sign-head">
+          <h2 id="hours-h">We’re open</h2>
+          <span class="sign-status" id="status">Every day of the week</span>
+        </div>
+        <p class="today num" id="today-hours">5:00 AM – 7:00 PM</p>
+        <p class="today-label" id="today-label">Monday through Friday</p>
+        <ul class="week num" id="week">
+          <li data-d="1"><b>Mon</b><span>5 AM – 7 PM</span></li>
+          <li data-d="2"><b>Tue</b><span>5 AM – 7 PM</span></li>
+          <li data-d="3"><b>Wed</b><span>5 AM – 7 PM</span></li>
+          <li data-d="4"><b>Thu</b><span>5 AM – 7 PM</span></li>
+          <li data-d="5"><b>Fri</b><span>5 AM – 7 PM</span></li>
+          <li data-d="6"><b>Sat</b><span>6 AM – 6 PM</span></li>
+          <li data-d="0"><b>Sun</b><span>7 AM – 3 PM</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="hero-photo">
+      <div class="arch"><img src="img/iced-latte.jpg" width="538" height="813" alt="Layered iced latte in a tall glass on a wooden table"></div>
+      <p class="hero-tag"><b>Cars only, no lines inside.</b>Two windows, so the morning rush moves fast.</p>
+    </div>
+  </div>
+</section>
+
+<section class="feature" aria-labelledby="feat-h">
+  <div class="wrap feature-grid">
+    <figure class="feature-photo"><img src="img/cold-brew.jpg" width="689" height="864" loading="lazy" alt="Cream being poured into a glass of iced cold brew"></figure>
+    <div>
+      <p class="kicker">The one everybody orders</p>
+      <h2 id="feat-h">The Copper Top</h2>
+      <p class="desc">Our 18-hour cold brew over ice, finished with house honey-cinnamon cream. Smooth, a little sweet, and strong enough for the drive to Medford.</p>
+      <div class="feature-meta">
+        <span class="price-big num">$5.75</span>
+        <small>16 oz · add a shot for $1</small>
+      </div>
+      <ul class="recipe">
+        <li>Cold brew steeped overnight, every night</li>
+        <li>Local honey and Ceylon cinnamon cream</li>
+        <li>Make it oat milk at no extra charge</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="menu" aria-labelledby="menu-h">
+  <div class="wrap">
+    <div class="menu-head">
+      <div>
+        <p class="kicker">Menu</p>
+        <h2 class="sec-title" id="menu-h">What we pour</h2>
+      </div>
+      <p>Prices include tax. Any milk: whole, nonfat, oat or almond. Sizes are 12, 16 and 20 oz.</p>
+    </div>
+    <nav class="jump" aria-label="Menu sections">
+      <a href="#m-lattes">Lattes</a><a href="#m-cold">Cold brew</a><a href="#m-energy">Energy</a><a href="#m-smoothies">Smoothies</a><a href="#m-food">Burritos</a>
+    </nav>
+
+    <div class="cat" id="m-lattes">
+      <div class="cat-side">
+        <h3>Lattes &amp; espresso</h3>
+        <p>Double shots in every size. Hot or iced, same price.</p>
+        <figure class="cat-photo"><img src="img/hot-latte-art.jpg" width="575" height="864" loading="lazy" alt="Heart latte art in a cup, top view"></figure>
+      </div>
+      <div>
+        <div class="sizes" aria-hidden="true"><span style="text-align:left">DRINK</span><span>12</span><span>16</span><span>20</span></div>
+        <ul class="items num">
+          <li><span class="name">Classic latte</span><span class="p">4.25</span><span class="p">4.75</span><span class="p">5.25</span></li>
+          <li><span class="name">Vanilla or caramel latte</span><span class="p">4.75</span><span class="p">5.25</span><span class="p">5.75</span></li>
+          <li><span class="name">Mocha</span><span class="p">4.75</span><span class="p">5.25</span><span class="p">5.75</span><span class="note">Dark chocolate, whip on request</span></li>
+          <li><span class="name">Copper Creek latte</span><span class="p">5.00</span><span class="p">5.50</span><span class="p">6.00</span><span class="note">Brown sugar, cinnamon and a pinch of sea salt</span></li>
+          <li><span class="name">Chai latte</span><span class="p">4.50</span><span class="p">5.00</span><span class="p">5.50</span></li>
+          <li><span class="name">Americano</span><span class="p">3.25</span><span class="p">3.75</span><span class="p">4.25</span></li>
+          <li><span class="name">Drip coffee</span><span class="p">2.50</span><span class="p">3.00</span><span class="p">3.50</span></li>
+        </ul>
+        <p class="extras">Extra shot $1 · Flavor $0.75 · Sugar-free vanilla, hazelnut and caramel available</p>
+      </div>
+    </div>
+
+    <div class="cat" id="m-cold">
+      <div class="cat-side">
+        <h3>Cold brew</h3>
+        <p>Steeped for 18 hours. Less bitter, more kick.</p>
+      </div>
+      <div>
+        <div class="sizes" aria-hidden="true"><span style="text-align:left">DRINK</span><span>12</span><span>16</span><span>20</span></div>
+        <ul class="items num">
+          <li><span class="name">Straight cold brew</span><span class="p">3.75</span><span class="p">4.25</span><span class="p">4.75</span></li>
+          <li><span class="name">The Copper Top</span><span class="p">5.25</span><span class="p">5.75</span><span class="p">6.25</span><span class="note">Honey-cinnamon cream</span></li>
+          <li><span class="name">Salted maple cold brew</span><span class="p">5.25</span><span class="p">5.75</span><span class="p">6.25</span></li>
+          <li><span class="name">Iced mocha cold brew</span><span class="p">5.25</span><span class="p">5.75</span><span class="p">6.25</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cat" id="m-energy">
+      <div class="cat-side">
+        <h3>Energy drinks</h3>
+        <p>Red Bull mixed with flavor over ice. Sugar-free Red Bull for any of them.</p>
+        <figure class="cat-photo"><img src="img/energy-drink.jpg" width="575" height="864" loading="lazy" alt="Blue syrup being poured into an iced clear cup"></figure>
+      </div>
+      <div>
+        <div class="sizes" aria-hidden="true"><span style="text-align:left">DRINK</span><span>12</span><span>16</span><span>20</span></div>
+        <ul class="items num">
+          <li><span class="name">Blue Rogue</span><span class="p">5.00</span><span class="p">5.75</span><span class="p">6.50</span><span class="note">Blue raspberry and coconut</span></li>
+          <li><span class="name">Sunset</span><span class="p">5.00</span><span class="p">5.75</span><span class="p">6.50</span><span class="note">Peach, mango and a splash of cream</span></li>
+          <li><span class="name">Huckleberry Rush</span><span class="p">5.00</span><span class="p">5.75</span><span class="p">6.50</span></li>
+          <li><span class="name">Build your own</span><span class="p">5.00</span><span class="p">5.75</span><span class="p">6.50</span><span class="note">Up to three flavors</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cat" id="m-smoothies">
+      <div class="cat-side">
+        <h3>Smoothies</h3>
+        <p>Real fruit, blended to order. No coffee needed.</p>
+        <figure class="cat-photo"><img src="img/smoothie.jpg" width="573" height="864" loading="lazy" alt="Two berry smoothies topped with strawberries and blueberries"></figure>
+      </div>
+      <div>
+        <div class="sizes" aria-hidden="true"><span style="text-align:left">DRINK</span><span>12</span><span>16</span><span>20</span></div>
+        <ul class="items num">
+          <li><span class="name">Mixed berry</span><span class="p">5.25</span><span class="p">6.00</span><span class="p">6.75</span></li>
+          <li><span class="name">Strawberry banana</span><span class="p">5.25</span><span class="p">6.00</span><span class="p">6.75</span></li>
+          <li><span class="name">Mango pineapple</span><span class="p">5.25</span><span class="p">6.00</span><span class="p">6.75</span></li>
+          <li><span class="name">Peanut butter banana</span><span class="p">5.75</span><span class="p">6.50</span><span class="p">7.25</span><span class="note">Add a shot of espresso for $1</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cat" id="m-food">
+      <div class="cat-side">
+        <h3>Breakfast burritos</h3>
+        <p>Wrapped warm and ready to eat with one hand. Served until 11 AM, or until we run out.</p>
+        <figure class="cat-photo"><img src="img/breakfast-burrito.jpg" width="575" height="623" loading="lazy" alt="Breakfast burrito cut in half on a green plate with lime"></figure>
+      </div>
+      <div>
+        <ul class="items num">
+          <li class="one"><span class="name">The Classic</span><span class="p">$7.50</span><span class="note">Egg, bacon, hash browns, cheddar</span></li>
+          <li class="one"><span class="name">Chorizo</span><span class="p">$8.25</span><span class="note">Egg, chorizo, potatoes, pepper jack, salsa roja</span></li>
+          <li class="one"><span class="name">Veggie</span><span class="p">$7.25</span><span class="note">Egg, peppers, onion, spinach, cheddar</span></li>
+          <li class="one"><span class="name">Sausage &amp; green chile</span><span class="p">$8.25</span><span class="note">Egg, sausage, roasted green chile, jack cheese</span></li>
+        </ul>
+        <p class="extras">Hot sauce on the side · Add avocado $1.25</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about" aria-labelledby="about-h">
+  <div class="wrap about-grid">
+    <div class="photo-pair">
+      <figure><img src="img/drive-thru-window.jpg" width="1295" height="631" loading="lazy" alt="Small coffee stand with green tile and big front windows"></figure>
+      <figure><img src="img/espresso-shot.jpg" width="1295" height="864" loading="lazy" alt="Espresso pouring from a portafilter"></figure>
+    </div>
+    <div>
+      <p class="kicker">About us</p>
+      <h2 class="sec-title" id="about-h">A small stand with a short wait</h2>
+      <p class="big">Copper Creek started with one espresso machine, one window and a lot of early mornings. We still pull every shot by hand.</p>
+      <p>We’re a family-run stand serving commuters, school drop-offs and the crews heading out before sunrise. Learn your order once and we’ll remember it.</p>
+      <ul class="facts">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Open at 5 AM on weekdays, so you’re never late for work.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20c0-6 4-10 10-10h6"/><path d="M16 6l4 4-4 4"/></svg><span>Two-lane drive-through on NE F Street.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg><span>Dog treats at the window, always free.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="visit" aria-labelledby="visit-h">
+  <div class="wrap">
+    <div class="visit-card">
+      <div>
+        <h2 id="visit-h">Come say hi</h2>
+        <p class="addr">1420 NE F St, Grants Pass, OR 97526</p>
+        <p class="hint">Turn in from F Street. The line wraps around the back of the stand, so follow the copper arrows.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&amp;query=Grants+Pass%2C+OR" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg>
+            Get directions
+          </a>
+          <a class="btn btn-ghost num" href="tel:+15415550167">Call (541) 555-0167</a>
+        </div>
+      </div>
+      <div>
+        <p class="kicker" style="color:var(--teal-900)">Hours</p>
+        <ul class="week num">
+          <li><b>Mon–Fri</b><span>5 AM – 7 PM</span></li>
+          <li><b>Saturday</b><span>6 AM – 6 PM</span></li>
+          <li><b>Sunday</b><span>7 AM – 3 PM</span></li>
+          <li><b>Holidays</b><span>7 AM – 1 PM</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p class="sample">Sample site by Open Sign Studios — not a real business.</p>
+      <p>Phone number and address are made up for this example.</p>
+    </div>
+    <p class="credits">Photos from Unsplash: Nathan Dumlao (iced latte, latte art), Tavis Beck (cold brew), Rafael Rodrigues (energy drink), Sara Cervera (smoothies), Gonzalo Mendiola (burrito), Blake Wisz (stand), Scott K (espresso).</p>
+  </div>
+</footer>
+
+<div class="dock" id="dock" aria-hidden="true">
+  <a class="btn btn-primary" tabindex="-1" href="https://www.google.com/maps/search/?api=1&amp;query=Grants+Pass%2C+OR" target="_blank" rel="noopener">Directions</a>
+  <a class="btn btn-ghost" tabindex="-1" href="tel:+15415550167">Call</a>
+</div>
+
+<script>
+(function(){
+  // highlight today's hours on the sign
+  var hours={0:[7,15],1:[5,19],2:[5,19],3:[5,19],4:[5,19],5:[5,19],6:[6,18]};
+  var names=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  function fmt(h){var s=h>=12?"PM":"AM";var x=h%12||12;return x+":00 "+s}
+  try{
+    var now=new Date(new Date().toLocaleString("en-US",{timeZone:"America/Los_Angeles"}));
+    var d=now.getDay(),h=now.getHours()+now.getMinutes()/60,r=hours[d];
+    document.getElementById("today-hours").textContent=fmt(r[0])+" – "+fmt(r[1]);
+    document.getElementById("today-label").textContent="Today · "+names[d];
+    var li=document.querySelector('#week li[data-d="'+d+'"]'); if(li) li.classList.add("is-today");
+    var open=h>=r[0]&&h<r[1];
+    document.getElementById("hours-h").textContent=open?"We’re open":"We’re closed";
+    var st=document.getElementById("status");
+    if(open){st.textContent="Closes at "+fmt(r[1]);}
+    else{var nd=h<r[0]?d:(d+1)%7;st.textContent="Opens "+(nd===d?"today":names[nd])+" at "+fmt(hours[nd][0]);}
+  }catch(e){}
+  // phone dock appears after the hero
+  var dock=document.getElementById("dock"),hero=document.querySelector(".hero");
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(function(e){var s=!e[0].isIntersecting;dock.classList.toggle("show",s);dock.setAttribute("aria-hidden",s?"false":"true");dock.querySelectorAll("a").forEach(function(a){a.tabIndex=s?0:-1})}).observe(hero);
+  }
+})();
+</script>
+</body>
+</html>
